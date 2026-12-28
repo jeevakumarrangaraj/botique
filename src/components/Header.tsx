@@ -49,7 +49,7 @@ export const Header: React.FC<HeaderProps> = ({
         }`}
         style={isHeroOverlay ? ({ '--d': 0 } as React.CSSProperties) : undefined}
       >
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 sm:gap-4 lg:gap-6 px-4 sm:px-6 lg:px-10 h-[68px] sm:h-[72px]">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 sm:gap-4 lg:gap-6 px-3.5 sm:px-6 lg:px-10 h-[64px] sm:h-[72px]">
           {/* Zone 1: Official Transparent Yashika Boutique Peacock Emblem */}
           <button
             type="button"
@@ -60,7 +60,7 @@ export const Header: React.FC<HeaderProps> = ({
             <img
               src="/assets/aistudio/yashika_boutique_no_background_eb08659a.webp"
               alt="Yashika Boutique"
-              className="h-12 sm:h-14 w-auto transition-transform duration-300 group-hover:scale-105"
+              className="h-11 sm:h-14 w-auto transition-transform duration-300 group-hover:scale-105"
               draggable={false}
             />
           </button>

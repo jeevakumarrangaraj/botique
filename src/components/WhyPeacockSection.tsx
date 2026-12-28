@@ -40,7 +40,7 @@ export const WhyPeacockSection: React.FC<WhyPeacockSectionProps> = ({
     <section
       id="why-peacock"
       ref={sectionRef}
-      className="why-section w-full py-20 sm:py-28 px-4 sm:px-8 lg:px-12"
+      className="why-section w-full py-14 sm:py-28 px-4 sm:px-8 lg:px-12"
       aria-labelledby="why-peacock-heading"
     >
       <div className="mx-auto max-w-[1280px]">
@@ -291,10 +291,10 @@ export const WhyPeacockSection: React.FC<WhyPeacockSectionProps> = ({
 
         {/* Dark 4-column Stats Band */}
         <div
-          className={`note-reveal ${inView ? 'is-in' : ''} mt-6 rounded-[24px] bg-[var(--panel)] border border-white/10 p-7 sm:p-10 shadow-xl`}
+          className={`note-reveal ${inView ? 'is-in' : ''} mt-6 rounded-[24px] bg-[var(--panel)] border border-white/10 p-5 sm:p-10 shadow-xl`}
           style={{ '--nd': 5 } as React.CSSProperties}
         >
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x divide-white/10">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-0 lg:divide-x divide-white/10">
             {/* Stat 1: TRAIN ~1.5 m */}
             <div className="lg:pr-8">
               <p className="font-mono-label text-[9.5px] text-[#F3F0E7]/55">

@@ -469,7 +469,7 @@ export const DroppingCardsStack: React.FC<DroppingCardsStackProps> = ({
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-[0.82fr_1.18fr] gap-12 lg:gap-16 items-center">
+      <div className="relative z-10 mx-auto max-w-[1280px] grid grid-cols-1 lg:grid-cols-[0.82fr_1.18fr] gap-8 sm:gap-12 lg:gap-16 items-center">
         {/* Left Copy & Interactive Controls */}
         <div>
           <p className="font-mono-label text-[10px] text-[#E2B85A] mb-3">
@@ -478,18 +478,18 @@ export const DroppingCardsStack: React.FC<DroppingCardsStackProps> = ({
           <h2
             id="dropping-stack-heading"
             className="font-serif-display font-normal leading-[0.96] text-[#F3F0E7]"
-            style={{ fontSize: 'clamp(38px, 4.6vw, 64px)', textWrap: 'balance' }}
+            style={{ fontSize: 'clamp(36px, 4.6vw, 64px)', textWrap: 'balance' }}
           >
             Eight couture houses, one tactile archive.
           </h2>
-          <p className="mt-5 text-[15px] leading-[1.68] text-[#F3F0E7]/75 max-w-[40ch]">
+          <p className="mt-4 sm:mt-5 text-[14.5px] sm:text-[15px] leading-[1.62] sm:leading-[1.68] text-[#F3F0E7]/75 max-w-[40ch]">
             Drag any card downward or use the controls to cycle through our
             saree weaves, evening gowns, Anarkali frocks, organza, and modern
             fusion dresses — each opens directly into its live collection.
           </p>
 
           {/* Controls */}
-          <div className="mt-8 flex items-center gap-3">
+          <div className="mt-6 sm:mt-8 flex items-center gap-3">
             <button
               type="button"
               onClick={handlePrev}
@@ -513,20 +513,14 @@ export const DroppingCardsStack: React.FC<DroppingCardsStackProps> = ({
         </div>
 
         {/* Right Interactive Dropping Deck */}
-        <div className="flex flex-col items-center justify-center py-6 sm:py-10">
+        <div className="flex flex-col items-center justify-center py-4 sm:py-10 w-full">
           <div
             ref={deckRef}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerUp}
-            className="relative select-none touch-none cursor-grab active:cursor-grabbing"
-            style={{
-              width: 'clamp(280px, 50vw, 560px)',
-              height: 'clamp(210px, 34vw, 370px)',
-              marginRight: 'clamp(30px, 5vw, 58px)',
-              marginBottom: 'clamp(30px, 5vw, 58px)',
-            }}
+            className="relative select-none touch-none cursor-grab active:cursor-grabbing w-[min(calc(100%-32px),340px)] h-[246px] sm:w-[clamp(360px,50vw,560px)] sm:h-[clamp(250px,34vw,370px)] mr-[26px] mb-[26px] sm:mr-[clamp(36px,5vw,58px)] sm:mb-[clamp(36px,5vw,58px)]"
             data-testid="dropping-cards-deck"
           >
             {STACK_CARDS.map((card, idx) => (
@@ -541,9 +535,9 @@ export const DroppingCardsStack: React.FC<DroppingCardsStackProps> = ({
                   transformOrigin: '50% 100%',
                   willChange: 'transform',
                 }}
-                className="absolute inset-0 rounded-[18px] p-5 sm:p-7 grid grid-cols-[auto_1fr] grid-rows-[auto_1fr] gap-x-5 sm:gap-x-7 shadow-[0_32px_70px_-24px_rgba(0,0,0,0.65)] border border-black/10"
+                className="absolute inset-0 rounded-[18px] p-4 sm:p-7 grid grid-cols-[auto_1fr] grid-rows-[auto_1fr] gap-x-3.5 sm:gap-x-7 shadow-[0_32px_70px_-24px_rgba(0,0,0,0.65)] border border-black/10"
               >
-                <div className="w-[96px] sm:w-[155px] aspect-[1.28] rounded-[11px] overflow-hidden bg-black/10 shrink-0">
+                <div className="w-[92px] sm:w-[155px] aspect-[1.04] sm:aspect-[1.28] rounded-[11px] overflow-hidden bg-black/10 shrink-0">
                   <img
                     src={card.image}
                     alt={card.imageAlt}
@@ -554,9 +548,9 @@ export const DroppingCardsStack: React.FC<DroppingCardsStackProps> = ({
                 </div>
 
                 <div className="flex flex-col justify-between min-w-0">
-                  <ul className="space-y-1 text-[11px] sm:text-[13px] font-medium leading-[1.45] opacity-90">
+                  <ul className="space-y-1 text-[11px] sm:text-[13px] font-medium leading-[1.32] sm:leading-[1.45] opacity-90">
                     {card.points.map((pt) => (
-                      <li key={pt} className="drop-card-li truncate">
+                      <li key={pt} className="drop-card-li break-words sm:truncate">
                         {pt}
                       </li>
                     ))}
@@ -566,14 +560,14 @@ export const DroppingCardsStack: React.FC<DroppingCardsStackProps> = ({
                   </p>
                 </div>
 
-                <div className="col-span-2 self-end flex items-end justify-between gap-3 pt-2">
-                  <h3 className="drop-card-title font-serif-display text-[30px] sm:text-[46px] leading-[0.95] tracking-[-0.02em]">
+                <div className="col-span-2 self-end flex items-end justify-between gap-2.5 pt-2">
+                  <h3 className="drop-card-title font-serif-display text-[28px] sm:text-[46px] leading-[0.95] tracking-[-0.02em]">
                     {card.title}
                   </h3>
                   <button
                     type="button"
                     onClick={() => onSelectCategory(card.category)}
-                    className="shrink-0 inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono-label text-[9px] font-semibold border-[1.5px] cursor-pointer transition-transform hover:scale-105"
+                    className="shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 sm:px-4 py-2 font-mono-label text-[8.5px] sm:text-[9px] font-semibold border-[1.5px] cursor-pointer transition-transform hover:scale-105"
                     style={{
                       borderColor:
                         card.ink === '#F3F0E7' ? '#F6DF8F' : '#B8862A',

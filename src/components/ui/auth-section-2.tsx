@@ -94,8 +94,8 @@ export default function AuthSectionTwo({
   return (
     <section className="min-h-[calc(100vh-72px)] bg-[#F3F0E7] p-3 sm:p-5 text-[#10201F] antialiased">
       <div className="mx-auto grid max-w-[1380px] min-h-[calc(100vh-112px)] gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-        {/* Left: Dark Peacock Atelier Editorial Showcase */}
-        <div className="relative flex min-h-[620px] justify-center overflow-hidden rounded-[22px] bg-[#0F1D1C] px-6 py-10 text-[#F3F0E7] sm:px-10 lg:min-h-0 lg:py-14 border border-white/10 shadow-[0_28px_70px_rgba(15,29,28,0.28)]">
+        {/* Left: Dark Peacock Atelier Editorial Showcase (below form on mobile) */}
+        <div className="order-2 lg:order-1 relative flex min-h-0 justify-center overflow-hidden rounded-[22px] bg-[#0F1D1C] px-5 py-8 text-[#F3F0E7] sm:px-10 lg:py-14 border border-white/10 shadow-[0_28px_70px_rgba(15,29,28,0.28)]">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-[radial-gradient(ellipse_55%_75%_at_50%_28%,rgba(243,240,231,0.24),rgba(226,184,90,0.08)_46%,transparent_76%)]"
@@ -115,28 +115,28 @@ export default function AuthSectionTwo({
                 src={ATELIER_IMAGES[0]}
                 alt="Emerald Velvet Couture Gown"
                 active={activeIndex === 0}
-                className="row-span-2 h-[268px]"
+                className="row-span-2 h-[200px] sm:h-[268px]"
                 objectPositionClass="object-[center_18%]"
               />
               <ImageTile
                 src={ATELIER_IMAGES[1]}
                 alt="Ivory Floral Anarkali Frock"
                 active={activeIndex === 1}
-                className="h-[129px]"
+                className="h-[95px] sm:h-[129px]"
                 objectPositionClass="object-[center_20%]"
               />
               <ImageTile
                 src={ATELIER_IMAGES[3]}
                 alt="Garnet Bridal Zardozi Drape"
                 active={activeIndex === 3}
-                className="h-[129px]"
+                className="h-[95px] sm:h-[129px]"
                 objectPositionClass="object-[center_52%]"
               />
               <ImageTile
                 src={ATELIER_IMAGES[2]}
                 alt="Neelambari Royal Peacock Katan"
                 active={activeIndex === 2}
-                className="col-span-2 h-[126px]"
+                className="col-span-2 h-[96px] sm:h-[126px]"
                 objectPositionClass="object-[center_28%]"
               />
             </div>
@@ -184,8 +184,8 @@ export default function AuthSectionTwo({
           </div>
         </div>
 
-        {/* Right: Member Account Form or Signed-In Profile */}
-        <div className="flex min-h-[540px] items-center justify-center rounded-[22px] border border-[var(--line)] bg-white/60 px-6 py-12 sm:px-10 lg:min-h-0 lg:px-14 xl:px-20">
+        {/* Right: Member Account Form or Signed-In Profile (first on mobile) */}
+        <div className="order-1 lg:order-2 flex min-h-0 items-center justify-center rounded-[22px] border border-[var(--line)] bg-white/60 px-5 py-9 sm:px-10 lg:px-14 xl:px-20">
           {member ? (
             <div className="mx-auto w-full max-w-[460px] text-center">
               <div className="mx-auto mb-5 flex size-14 items-center justify-center rounded-full bg-[#0E7A5F]/12 text-[#0E7A5F]">

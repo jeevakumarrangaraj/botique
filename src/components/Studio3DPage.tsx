@@ -916,7 +916,7 @@ export const Studio3DPage: React.FC<Studio3DPageProps> = ({ onShopCategory }) =>
           <div className="relative rounded-[26px] border border-white/12 overflow-hidden bg-[radial-gradient(60%_65%_at_50%_42%,#21403D_0%,#122321_58%,#0B1615_100%)] shadow-[0_32px_80px_rgba(0,0,0,0.45)]">
             <div
               ref={mountRef}
-              className="w-full h-[460px] sm:h-[580px] cursor-grab active:cursor-grabbing touch-none"
+              className="w-full h-[340px] sm:h-[580px] cursor-grab active:cursor-grabbing touch-none"
               aria-label="Interactive 3D couture mannequin — drag to rotate"
               data-testid="studio-3d-canvas"
             />
@@ -975,7 +975,7 @@ export const Studio3DPage: React.FC<Studio3DPageProps> = ({ onShopCategory }) =>
           </div>
 
           {/* Right: Atelier Control Console */}
-          <div className="rounded-[26px] border border-white/12 bg-[#142523] p-6 sm:p-7 space-y-7">
+          <div className="rounded-[24px] border border-white/12 bg-[#142523] p-5 sm:p-7 space-y-6 sm:space-y-7">
             {/* 1. Silhouette Selector */}
             <div>
               <p className="font-mono-label text-[9.5px] text-[#E2B85A] mb-3">

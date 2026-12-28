@@ -40,7 +40,7 @@ export const CircularGallerySection: React.FC<CircularGallerySectionProps> = ({
   return (
     <section
       id="circular-gallery"
-      className="relative w-full bg-[#0F1D1C] text-[#F3F0E7] py-20 sm:py-24 px-4 sm:px-8 overflow-hidden"
+      className="relative w-full bg-[#0F1D1C] text-[#F3F0E7] py-14 sm:py-24 px-4 sm:px-8 overflow-hidden"
       aria-labelledby="circular-gallery-heading"
     >
       {/* Lightweight GPU-composited atmospheric glow (zero extra WebGL scroll lag) */}
@@ -61,24 +61,24 @@ export const CircularGallerySection: React.FC<CircularGallerySectionProps> = ({
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1280px] text-center mb-8 sm:mb-10">
-        <p className="font-mono-label text-[10px] text-[#E2B85A] mb-3">
+      <div className="relative z-10 mx-auto max-w-[1280px] text-center mb-5 sm:mb-10">
+        <p className="font-mono-label text-[10px] text-[#E2B85A] mb-2.5 sm:mb-3">
           02 Interactive 3D Carousel · Drag or Scroll to Orbit
         </p>
         <h2
           id="circular-gallery-heading"
           className="font-serif-display font-normal text-[#F3F0E7] leading-[0.96]"
-          style={{ fontSize: 'clamp(36px, 4.6vw, 64px)', textWrap: 'balance' }}
+          style={{ fontSize: 'clamp(34px, 4.6vw, 64px)', textWrap: 'balance' }}
         >
           Walk the circle of heirloom silk
         </h2>
-        <p className="mt-3 text-[14.5px] text-[#F3F0E7]/72 max-w-[48ch] mx-auto">
+        <p className="mt-2.5 sm:mt-3 text-[13.5px] sm:text-[14.5px] text-[#F3F0E7]/72 max-w-[48ch] mx-auto">
           Scroll the page or drag any silk portrait to spin our 3D archive.
           Click a saree to inspect its weave and tailoring options.
         </p>
       </div>
 
-      <div className="relative z-10 w-full h-[460px] sm:h-[520px] flex items-center justify-center">
+      <div className="relative z-10 w-full h-[420px] sm:h-[520px] flex items-center justify-center">
         <CircularGallery
           items={galleryItems}
           radius={560}

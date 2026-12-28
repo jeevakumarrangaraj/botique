@@ -257,26 +257,29 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
       data-testid="peacock-hero"
       aria-label="Yashika Boutique Hero"
     >
-      {/* Full-bleed peacock video — NO loop so final frame holds */}
-      <video
-        ref={videoRef}
-        src={VIDEO_URL}
-        muted
-        playsInline
-        disablePictureInPicture
-        disableRemotePlayback
-        preload="auto"
-        crossOrigin="anonymous"
-        className="peacock-video"
-      />
+      {/* Media stage: full-bleed background on desktop, framed top peacock showcase on phones */}
+      <div className="peacock-media-stage min-[901px]:absolute min-[901px]:inset-0">
+        {/* Full-bleed peacock video — NO loop so final frame holds */}
+        <video
+          ref={videoRef}
+          src={VIDEO_URL}
+          muted
+          playsInline
+          disablePictureInPicture
+          disableRemotePlayback
+          preload="auto"
+          crossOrigin="anonymous"
+          className="peacock-video"
+        />
 
-      {/* Giant word BEHIND the bird via mix-blend-mode: darken */}
-      <div className="peacock-ghost-word" aria-hidden="true">
-        YASHIKA
+        {/* Giant word BEHIND the bird via mix-blend-mode: darken */}
+        <div className="peacock-ghost-word" aria-hidden="true">
+          YASHIKA
+        </div>
+
+        {/* Measured color-mix legibility overlay */}
+        <div className="peacock-legibility" aria-hidden="true" />
       </div>
-
-      {/* Measured color-mix legibility overlay */}
-      <div className="peacock-legibility" aria-hidden="true" />
 
       {/* Top Navigation Overlay */}
       <Header
@@ -295,7 +298,7 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
         <button
           type="button"
           onClick={handleManualPlay}
-          className="frosted-pill fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 inline-flex items-center gap-2 rounded-full px-6 py-3 font-mono-label text-[11px] text-[var(--ink)] shadow-lg cursor-pointer hover:bg-[var(--paper)] transition-colors"
+          className="frosted-pill fixed left-1/2 top-[24svh] min-[901px]:top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono-label text-[10.5px] text-[var(--ink)] shadow-lg cursor-pointer hover:bg-[var(--paper)] transition-colors"
         >
           <Play className="w-3.5 h-3.5 fill-current" />
           <span>Play intro</span>
@@ -303,17 +306,17 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
       )}
 
       {/* Main Hero Content Container */}
-      <div className="relative z-10 mx-auto flex h-full max-w-[1440px] flex-col justify-between px-0 min-[901px]:px-8 lg:px-12 pt-4 min-[901px]:pt-[72px] pb-6 min-[901px]:pb-8">
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1440px] flex-col justify-between px-4 min-[901px]:px-8 lg:px-12 -mt-6 min-[901px]:mt-0 pt-0 min-[901px]:pt-[72px] pb-4 min-[901px]:pb-8">
         {/* Middle two-column composition */}
-        <div className="my-auto flex flex-col min-[901px]:flex-row min-[901px]:items-center min-[901px]:justify-between gap-10">
+        <div className="my-auto flex flex-col min-[901px]:flex-row min-[901px]:items-center min-[901px]:justify-between gap-7 min-[901px]:gap-10">
           {/* Left Copy Column — pushed ~76px down on desktop to clear giant word */}
           <div className="max-w-[470px] min-[901px]:mt-[76px]">
             <div
-              className="rv flex items-center gap-3 mb-5"
+              className="rv flex items-center gap-2.5 min-[901px]:gap-3 mb-3 min-[901px]:mb-5"
               style={{ '--d': 1 } as React.CSSProperties}
             >
-              <span className="inline-block w-[28px] h-[1px] bg-[var(--ink)]" />
-              <span className="font-mono-label text-[10px] text-[var(--ink-2)]">
+              <span className="inline-block w-[22px] min-[901px]:w-[28px] h-[1px] bg-[var(--ink)]" />
+              <span className="font-mono-label text-[9px] min-[901px]:text-[10px] text-[var(--ink-2)]">
                 Heirloom Saree House · Est. Delhi NCR
               </span>
             </div>
@@ -323,7 +326,7 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
               style={
                 {
                   '--d': 2,
-                  fontSize: 'clamp(44px, 5vw, 76px)',
+                  fontSize: 'clamp(40px, 5vw, 76px)',
                   textWrap: 'balance',
                 } as React.CSSProperties
               }
@@ -333,7 +336,7 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
             </h1>
 
             <p
-              className="rv mt-5 text-[15px] leading-[1.6] text-[var(--ink-2)] max-w-[42ch]"
+              className="rv mt-3 min-[901px]:mt-5 text-[14px] min-[901px]:text-[15px] leading-[1.55] min-[901px]:leading-[1.6] text-[var(--ink-2)] max-w-[42ch]"
               style={{ '--d': 3 } as React.CSSProperties}
             >
               Handwoven Kanjeevaram, Banarasi, and Chanderi silk sarees crafted
@@ -341,16 +344,16 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
             </p>
 
             <div
-              className="rv mt-7 flex flex-wrap items-center gap-5"
+              className="rv mt-5 min-[901px]:mt-7 flex flex-wrap items-center gap-2.5 min-[901px]:gap-5"
               style={{ '--d': 4 } as React.CSSProperties}
             >
               <button
                 type="button"
                 onClick={() => onNavigate('shop')}
-                className="peacock-gold-btn inline-flex items-center gap-3 rounded-full pl-6 pr-2.5 py-2.5 text-[13px] font-semibold cursor-pointer whitespace-nowrap"
+                className="peacock-gold-btn inline-flex items-center gap-2 min-[901px]:gap-3 rounded-full pl-4 pr-1.5 py-1.5 min-[901px]:pl-6 min-[901px]:pr-2.5 min-[901px]:py-2.5 text-[12px] min-[901px]:text-[13px] font-semibold cursor-pointer whitespace-nowrap"
               >
                 <span>Shop the collection</span>
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#10201F] text-[#F6DF8F] border border-[#F6DF8F]/75">
+                <span className="inline-flex h-7 w-7 min-[901px]:h-8 min-[901px]:w-8 items-center justify-center rounded-full bg-[#10201F] text-[#F6DF8F] border border-[#F6DF8F]/75">
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </button>
@@ -358,7 +361,7 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('lookbook')}
-                className="frosted-pill inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-[12.5px] font-semibold text-[#10201F] hover:text-[#8C6419] hover:border-[#E8C35F] transition-colors cursor-pointer whitespace-nowrap"
+                className="frosted-pill inline-flex items-center gap-1 rounded-full px-3.5 py-2.5 min-[901px]:px-5 min-[901px]:py-3 text-[11.5px] min-[901px]:text-[12.5px] font-semibold text-[#10201F] hover:text-[#8C6419] hover:border-[#E8C35F] transition-colors cursor-pointer whitespace-nowrap"
               >
                 <span>Explore lookbook</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#8C6419]" />
@@ -367,65 +370,65 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
           </div>
 
           {/* Right Cluster: Trust row + Two dark final-frame crop cards */}
-          <div className="w-full min-[901px]:w-[min(400px,34vw)] flex flex-col gap-4">
+          <div className="w-full min-[901px]:w-[min(400px,34vw)] flex flex-col gap-3 min-[901px]:gap-4">
             <div
-              className="rv flex items-center gap-3.5"
+              className="rv flex items-center gap-3"
               style={{ '--d': 5 } as React.CSSProperties}
             >
-              <div className="flex -space-x-2.5 shrink-0" aria-hidden="true">
+              <div className="flex -space-x-2 shrink-0" aria-hidden="true">
                 <span
-                  className="w-7 h-7 rounded-full border-2 border-[var(--bg)]"
+                  className="w-6 h-6 min-[901px]:w-7 min-[901px]:h-7 rounded-full border-2 border-[var(--bg)]"
                   style={{
                     background: 'linear-gradient(135deg, #1F55A8, #3D7BE0)',
                   }}
                 />
                 <span
-                  className="w-7 h-7 rounded-full border-2 border-[var(--bg)]"
+                  className="w-6 h-6 min-[901px]:w-7 min-[901px]:h-7 rounded-full border-2 border-[var(--bg)]"
                   style={{
                     background: 'linear-gradient(135deg, #0E7A5F, #2DB08D)',
                   }}
                 />
                 <span
-                  className="w-7 h-7 rounded-full border-2 border-[var(--bg)]"
+                  className="w-6 h-6 min-[901px]:w-7 min-[901px]:h-7 rounded-full border-2 border-[var(--bg)]"
                   style={{
                     background: 'linear-gradient(135deg, #B8862A, #E2B85A)',
                   }}
                 />
                 <span
-                  className="w-7 h-7 rounded-full border-2 border-[var(--bg)]"
+                  className="w-6 h-6 min-[901px]:w-7 min-[901px]:h-7 rounded-full border-2 border-[var(--bg)]"
                   style={{
                     background: 'linear-gradient(135deg, #10201F, #1F55A8)',
                   }}
                 />
               </div>
-              <span className="font-mono-label text-[9.5px] text-[var(--ink-2)] leading-tight">
+              <span className="font-mono-label text-[9px] min-[901px]:text-[9.5px] text-[var(--ink-2)] leading-tight">
                 Woven for heirloom moments
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-3.5 items-start">
+            <div className="grid grid-cols-2 gap-3 min-[901px]:gap-3.5 items-start">
               {THUMB_CROPS.map((card, idx) => (
                 <button
                   key={card.id}
                   type="button"
                   onClick={() => onNavigate(card.route)}
-                  className={`rv hero-card group p-3 text-left cursor-pointer transition-transform duration-300 hover:-translate-y-1 ${
+                  className={`rv hero-card group p-2.5 min-[901px]:p-3 text-left cursor-pointer transition-transform duration-300 hover:-translate-y-1 ${
                     idx === 1 ? 'hero-second-card min-[901px]:mt-[18px]' : ''
                   }`}
                   style={{ '--d': 6 + idx } as React.CSSProperties}
                   aria-label={`Explore ${card.caption}`}
                 >
-                  <div className="flex items-center justify-between mb-2.5">
-                    <span className="font-mono-label text-[9px] text-[#F3F0E7]/65">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="font-mono-label text-[8.5px] min-[901px]:text-[9px] text-[#F3F0E7]/65">
                       {card.label}
                     </span>
-                    <span className="font-mono-label text-[9px] text-[#E2B85A] tabular-nums">
+                    <span className="font-mono-label text-[8.5px] min-[901px]:text-[9px] text-[#E2B85A] tabular-nums">
                       {card.index}
                     </span>
                   </div>
 
                   {/* Square canvas thumbnail showing final-frame crop */}
-                  <div className="hero-thumb-placeholder relative aspect-square w-full overflow-hidden rounded-[14px]">
+                  <div className="hero-thumb-placeholder relative aspect-[5/4] min-[901px]:aspect-square w-full overflow-hidden rounded-[12px] min-[901px]:rounded-[14px]">
                     <canvas
                       ref={(el) => {
                         canvasRefs.current[idx] = el;
@@ -438,19 +441,19 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
                       }`}
                     />
                     <div
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0B1514]/90 to-transparent flex items-end p-2.5"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0B1514]/90 to-transparent flex items-end p-2 min-[901px]:p-2.5"
                     >
-                      <span className="font-mono-label text-[8.5px] text-[#F3F0E7]/90 leading-tight">
+                      <span className="font-mono-label text-[8px] min-[901px]:text-[8.5px] text-[#F3F0E7]/90 leading-tight">
                         {card.caption}
                       </span>
                     </div>
                   </div>
 
-                  <div className="mt-3 flex items-end justify-between gap-2">
-                    <span className="font-serif-display text-[22px] sm:text-[24px] leading-none text-[#F3F0E7]">
+                  <div className="mt-2.5 min-[901px]:mt-3 flex items-end justify-between gap-2">
+                    <span className="font-serif-display text-[19px] min-[901px]:text-[24px] leading-none text-[#F3F0E7]">
                       {card.stat}
                     </span>
-                    <div className="flex items-center gap-1 pb-1" aria-hidden="true">
+                    <div className="flex items-center gap-1 pb-0.5 min-[901px]:pb-1" aria-hidden="true">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#E2B85A]" />
                       <span className="w-1.5 h-1.5 rounded-full bg-[#F3F0E7]/25" />
                       <span className="w-1.5 h-1.5 rounded-full bg-[#F3F0E7]/25" />
@@ -464,19 +467,19 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
 
         {/* Bottom Strip */}
         <div
-          className="rv mt-8 min-[901px]:mt-0 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-4"
+          className="rv mt-6 min-[901px]:mt-0 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-3.5 min-[901px]:pt-4"
           style={{ '--d': 8 } as React.CSSProperties}
         >
-          <div className="flex items-baseline gap-2.5">
-            <span className="font-mono-label text-[10px] text-[var(--ink-3)]">
+          <div className="flex items-baseline gap-2">
+            <span className="font-mono-label text-[9px] min-[901px]:text-[10px] text-[var(--ink-3)]">
               Species 03
             </span>
-            <span className="font-serif-display italic text-[19px] text-[var(--ink)]">
+            <span className="font-serif-display italic text-[17px] min-[901px]:text-[19px] text-[var(--ink)]">
               Pavo cristatus
             </span>
           </div>
 
-          <span className="frosted-pill rounded-full px-3.5 py-1 font-mono-label text-[9.5px] text-[var(--ink)] tabular-nums">
+          <span className="frosted-pill rounded-full px-3 min-[901px]:px-3.5 py-1 font-mono-label text-[9px] min-[901px]:text-[9.5px] text-[var(--ink)] tabular-nums">
             Delhi NCR · 28.61° N
           </span>
         </div>

@@ -18,25 +18,26 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onReplaySplash }) =>
   };
 
   return (
-    <footer className="bg-[var(--panel)] text-[#F3F0E7] pt-16 pb-10 px-4 sm:px-8 lg:px-12 border-t border-white/10">
+    <footer className="bg-[var(--panel)] text-[#F3F0E7] pt-12 sm:pt-16 pb-8 sm:pb-10 px-4 sm:px-8 lg:px-12 border-t border-white/10">
       <div className="mx-auto max-w-[1280px]">
-        <div className="grid grid-cols-1 md:grid-cols-[1.2fr_0.7fr_0.7fr_1.1fr] gap-10 pb-14 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-[1.2fr_0.7fr_0.7fr_1.1fr] gap-8 md:gap-10 pb-10 sm:pb-14 border-b border-white/10">
           <div>
             <img
               src="/assets/aistudio/yashika_boutique_no_background_eb08659a.webp"
               alt="Yashika Boutique"
-              className="h-20 w-auto drop-shadow-[0_10px_22px_rgba(226,184,90,0.28)]"
+              className="h-16 sm:h-20 w-auto drop-shadow-[0_10px_22px_rgba(226,184,90,0.28)]"
               draggable={false}
             />
-            <p className="mt-4 text-[13.5px] leading-[1.65] text-[#F3F0E7]/65 max-w-[32ch]">
+            <p className="mt-3.5 sm:mt-4 text-[13.5px] leading-[1.65] text-[#F3F0E7]/65 max-w-[32ch]">
               Heirloom Indian sarees, couture gowns, Anarkali frocks, modern
               fusion dresses, and bridal studio pieces crafted for Delhi NCR.
             </p>
-            <p className="mt-4 font-mono-label text-[9.5px] text-[#E2B85A]/80">
+            <p className="mt-3.5 sm:mt-4 font-mono-label text-[9.5px] text-[#E2B85A]/80">
               Code PEACOCK10 for 10% off your first order
             </p>
           </div>
 
+          <div className="grid grid-cols-2 gap-6 md:contents">
           <div>
             <p className="font-mono-label text-[9.5px] text-[#F3F0E7]/50 mb-4">
               Boutique
@@ -143,6 +144,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onReplaySplash }) =>
                 </li>
               )}
             </ul>
+          </div>
           </div>
 
           <div>
