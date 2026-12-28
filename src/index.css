@@ -1,0 +1,557 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #E2E8E1;
+  --paper: #F3F0E7;
+  --ink: #10201F;
+  --ink-2: #2E3D3A;
+  --ink-3: #4E5E58;
+  --line: rgba(16, 32, 31, 0.14);
+  --line-soft: rgba(16, 32, 31, 0.08);
+  --ghost: #AEB7AD;
+  --gold: #B8862A;
+  --gold-2: #E2B85A;
+  --cobalt: #1F55A8;
+  --emerald: #0E7A5F;
+  --panel: #0F1D1C;
+  --panel-2: #172A28;
+  --ease-peacock: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   SPLASH SCREEN — SIGNATURE CALLIGRAPHY BRANDING
+   ========================================================= */
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--panel);
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.9s var(--ease-peacock), transform 0.95s var(--ease-peacock);
+}
+
+.splash-overlay.splash-porcelain {
+  background: radial-gradient(75% 70% at 50% 48%, #FFFFFF 0%, #FAF6EE 56%, #EAECE4 100%);
+  color: var(--ink);
+  transition: opacity 0.72s var(--ease-peacock), transform 0.72s var(--ease-peacock);
+}
+
+.splash-overlay.is-exiting {
+  opacity: 0;
+  transform: scale(1.035);
+  pointer-events: none;
+}
+
+.splash-logo-instant {
+  animation: splashInstantScale 0.65s var(--ease-peacock) forwards;
+}
+
+@keyframes splashInstantScale {
+  0% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.splash-subline-instant {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: fadeUpSimple 0.55s 0.2s var(--ease-peacock) forwards;
+}
+
+.splash-bar-fill-fast {
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: splashBarProgress 3.05s 0.05s linear forwards;
+}
+
+@keyframes splashBarProgress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fadeUpSimple {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Bag arrival bump pulse when flying silk orb lands */
+.bag-arrival-bump {
+  animation: bagBumpPulse 0.48s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+@keyframes bagBumpPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(226, 184, 90, 0.72);
+  }
+  42% {
+    transform: scale(1.13);
+    box-shadow: 0 0 0 10px rgba(226, 184, 90, 0.25);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 18px rgba(226, 184, 90, 0);
+  }
+}
+
+/* Added-to-bag rich floating toast entrance */
+.toast-card-enter {
+  animation: toastSlideUp 0.42s cubic-bezier(0.2, 0.85, 0.22, 1) forwards;
+}
+
+@keyframes toastSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-silk-sweep {
+  animation: cardSilkSweep 0.68s cubic-bezier(0.2, 0.75, 0.2, 1) forwards;
+}
+
+@keyframes cardSilkSweep {
+  0% {
+    transform: translate(-110%, 110%) rotate(-12deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(110%, -110%) rotate(-12deg);
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   PEACOCK VIDEO HERO — MIX-BLEND-MODE & CHOREOGRAPHY
+   ========================================================= */
+.peacock-hero {
+  position: relative;
+  min-height: 100svh;
+  height: 100svh;
+  width: 100%;
+  background: var(--bg);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.peacock-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Giant word behind the bird using mix-blend-mode: darken */
+.peacock-ghost-word {
+  position: absolute;
+  top: 20vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(90px, 14.5vw, 270px);
+  line-height: 0.8;
+  text-transform: uppercase;
+  color: var(--ghost);
+  mix-blend-mode: darken;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 78%, rgba(0, 0, 0, 0.6) 92%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 78%, rgba(0, 0, 0, 0.6) 92%, rgba(0, 0, 0, 0.35) 100%);
+  opacity: 0;
+  letter-spacing: 0.01em;
+  transition: opacity 1.6s var(--ease-peacock), letter-spacing 2.4s var(--ease-peacock);
+}
+
+.peacock-hero.is-playing .peacock-ghost-word {
+  opacity: 1;
+  letter-spacing: -0.02em;
+}
+
+.peacock-hero.is-fanned .peacock-ghost-word {
+  opacity: 0;
+  letter-spacing: -0.02em;
+  transition: opacity 1.4s var(--ease-peacock);
+}
+
+/* Legibility overlays using color-mix so they track sampled --bg */
+.peacock-legibility {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--bg) 86%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 48%, transparent) 30%,
+      transparent 46%
+    ),
+    linear-gradient(
+      270deg,
+      color-mix(in srgb, var(--bg) 78%, transparent) 0%,
+      transparent 38%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bg) 78%, transparent) 0%,
+      transparent 17%
+    ),
+    linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--bg) 76%, transparent) 0%,
+      transparent 24%
+    );
+}
+
+/* Reveal stagger system */
+.rv {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(6px);
+  transition:
+    opacity 0.9s var(--ease-peacock),
+    transform 0.9s var(--ease-peacock),
+    filter 0.9s var(--ease-peacock);
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+
+.peacock-hero.is-revealed .rv,
+.rv.is-in {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.peacock-hero.is-reduced .rv,
+.peacock-hero.is-reduced .peacock-ghost-word {
+  transition: none !important;
+  filter: none !important;
+}
+
+.peacock-gold-btn {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-2) 100%);
+  color: #111816;
+  box-shadow: 0 12px 30px rgba(184, 134, 42, 0.28);
+  transition: transform 0.2s var(--ease-peacock), box-shadow 0.2s var(--ease-peacock), filter 0.2s ease;
+}
+
+.peacock-gold-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(184, 134, 42, 0.36);
+  filter: brightness(1.03);
+}
+
+.hero-card {
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  box-shadow: 0 26px 60px rgba(16, 32, 31, 0.26);
+}
+
+.hero-thumb-placeholder {
+  background:
+    radial-gradient(circle at 35% 32%, rgba(31, 85, 168, 0.72), transparent 58%),
+    radial-gradient(circle at 72% 72%, rgba(14, 122, 95, 0.78), transparent 62%),
+    linear-gradient(145deg, #0D1C1B 0%, #152D2B 100%);
+}
+
+.frosted-pill {
+  background: color-mix(in srgb, var(--paper) 64%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+}
+
+/* =========================================================
+   WHY A PEACOCK — BELOW THE FOLD ANIMATIONS
+   ========================================================= */
+.why-section {
+  background: linear-gradient(180deg, var(--bg) 0px, var(--paper) 220px, var(--paper) 100%);
+}
+
+.note-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s var(--ease-peacock), transform 0.85s var(--ease-peacock);
+  transition-delay: calc(var(--nd, 0) * 100ms);
+}
+
+.note-reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.note-light-card {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+
+.note-dark-card {
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  color: var(--paper);
+  box-shadow: 0 24px 55px rgba(16, 32, 31, 0.16);
+}
+
+/* Note 01 SVG Fan drawing */
+.fan-feather-stroke {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  transition: stroke-dashoffset 1.4s var(--ease-peacock);
+}
+
+.fan-eye {
+  opacity: 0;
+  transform: scale(0.5);
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: opacity 0.55s var(--ease-peacock), transform 0.55s var(--ease-peacock);
+}
+
+.is-in .fan-feather-stroke {
+  stroke-dashoffset: 0;
+}
+
+.is-in .fan-eye {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Note 02 Swatch shimmer */
+.colour-swatch {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s var(--ease-peacock);
+}
+
+.colour-swatch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.35) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.65s var(--ease-peacock);
+}
+
+.colour-swatch:hover {
+  transform: translateY(-2px);
+}
+
+.colour-swatch:hover::after {
+  transform: translateX(120%);
+}
+
+/* Note 04 Slow rotating eye-spot */
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.eye-spin {
+  transform-origin: center;
+  animation: slowSpin 32s linear infinite;
+}
+
+/* Stats band animations */
+.ruler-fill {
+  width: 0%;
+  transition: width 1.3s 0.15s var(--ease-peacock);
+}
+
+.is-in .ruler-fill {
+  width: 80%;
+}
+
+.stat-dot {
+  opacity: 0;
+  transform: scale(0.35);
+  transition: opacity 0.4s var(--ease-peacock), transform 0.4s var(--ease-peacock);
+}
+
+.is-in .stat-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.shimmer-bar {
+  background: linear-gradient(90deg, var(--cobalt) 0%, var(--emerald) 48%, var(--gold-2) 100%);
+  background-size: 200% 100%;
+  animation: barShimmer 4.2s ease-in-out infinite alternate;
+}
+
+@keyframes barShimmer {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+.stat-arc {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  transition: stroke-dashoffset 1.35s 0.25s var(--ease-peacock);
+}
+
+.is-in .stat-arc {
+  stroke-dashoffset: 0;
+}
+
+/* =========================================================
+   RESPONSIVE <= 900px
+   ========================================================= */
+@media (max-width: 900px) {
+  .peacock-hero {
+    height: auto;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-top: 46svh;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: 24px;
+  }
+
+  .peacock-ghost-word {
+    top: 12vh;
+    font-size: 22vw;
+  }
+
+  .peacock-video {
+    object-position: center 22%;
+  }
+
+  .peacock-legibility {
+    background: linear-gradient(
+      0deg,
+      var(--bg) 0%,
+      color-mix(in srgb, var(--bg) 94%, transparent) 44%,
+      color-mix(in srgb, var(--bg) 64%, transparent) 68%,
+      color-mix(in srgb, var(--bg) 58%, transparent) 100%
+    );
+  }
+
+  .hero-second-card {
+    margin-top: 0 !important;
+  }
+
+  .why-bento-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .why-span-2-row,
+  .why-span-2-col {
+    grid-row: auto !important;
+    grid-column: auto !important;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rv,
+  .note-reveal,
+  .peacock-ghost-word,
+  .fan-feather-stroke,
+  .fan-eye,
+  .ruler-fill,
+  .stat-dot,
+  .stat-arc,
+  .eye-spin,
+  .shimmer-bar {
+    transition: none !important;
+    animation: none !important;
+  }
+  .note-reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .fan-feather-stroke,
+  .stat-arc {
+    stroke-dashoffset: 0;
+  }
+  .fan-eye,
+  .stat-dot {
+    opacity: 1;
+    transform: none;
+  }
+  .ruler-fill {
+    width: 80%;
+  }
+}

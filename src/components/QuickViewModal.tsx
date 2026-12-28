@@ -1,0 +1,109 @@
+import React from 'react';
+import { ArrowRight, X } from 'lucide-react';
+import { SareeProduct } from '../types/store';
+import { formatINR } from '../utils/store';
+
+interface QuickViewModalProps {
+  product: SareeProduct | null;
+  onClose: () => void;
+  onAddToBag: (product: SareeProduct) => void;
+  onOpenProduct: (slug: string) => void;
+}
+
+export const QuickViewModal: React.FC<QuickViewModalProps> = ({
+  product,
+  onClose,
+  onAddToBag,
+  onOpenProduct,
+}) => {
+  if (!product) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Quick view: ${product.name}`}
+    >
+      <div
+        className="absolute inset-0 bg-[#10201F]/55 backdrop-blur-xs"
+        onClick={onClose}
+      />
+
+      <div className="relative z-10 w-full max-w-[820px] overflow-hidden rounded-[26px] bg-[var(--paper)] border border-[var(--line)] shadow-2xl grid grid-cols-1 md:grid-cols-[0.95fr_1.05fr]">
+        <div className="aspect-[3/4] md:aspect-auto md:h-full bg-[#E8E5DC] overflow-hidden">
+          <img
+            src={product.image}
+            alt={product.name}
+            referrerPolicy="no-referrer"
+            className="h-full w-full object-cover"
+            style={{
+              objectPosition: product.imagePosition || 'center center',
+              filter: product.imageFilter || undefined,
+            }}
+          />
+        </div>
+
+        <div className="p-7 sm:p-9 flex flex-col justify-between">
+          <div>
+            <div className="flex items-start justify-between gap-4">
+              <p className="font-mono-label text-[9.5px] text-[var(--ink-3)]">
+                {product.category} · {product.origin}
+              </p>
+              <button
+                type="button"
+                onClick={onClose}
+                className="w-8 h-8 rounded-full border border-[var(--line)] flex items-center justify-center text-[var(--ink)] hover:bg-white cursor-pointer"
+                aria-label="Close quick view"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <h2 className="mt-3 font-serif-display text-[34px] leading-[1.02] text-[var(--ink)]">
+              {product.name}
+            </h2>
+            <p className="mt-2 font-serif-display text-[26px] text-[var(--ink)] tabular-nums">
+              {formatINR(product.price)}
+            </p>
+            <p className="mt-4 text-[14px] leading-[1.65] text-[var(--ink-2)]">
+              {product.description}
+            </p>
+
+            <div className="mt-5 pt-4 border-t border-[var(--line)] flex flex-wrap gap-x-5 gap-y-2 text-[12px] text-[var(--ink-3)]">
+              <span>{product.lengthMeters} m length</span>
+              <span>·</span>
+              <span>{product.weaveTimeDays} days on loom</span>
+              <span>·</span>
+              <span>Blouse included</span>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                onAddToBag(product);
+                onClose();
+              }}
+              className="peacock-gold-btn flex-1 rounded-full py-3 px-6 text-[13px] font-semibold cursor-pointer"
+            >
+              Add to bag
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenProduct(product.slug);
+              }}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--line)] bg-white/70 px-5 py-3 font-mono-label text-[9.5px] text-[var(--ink)] hover:bg-white cursor-pointer"
+            >
+              <span>Full details</span>
+              <ArrowRight className="w-3 h-3" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

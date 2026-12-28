@@ -1,0 +1,6 @@
+{
+  "name": "Yashika Boutique",
+  "description": "Heirloom Indian silk sarees woven in Kanchipuram, Varanasi, and Chanderi. Handloom Kanjeevaram, Banarasi, Chanderi, and bridal drapes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
