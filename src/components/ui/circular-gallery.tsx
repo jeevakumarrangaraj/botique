@@ -307,7 +307,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
             <button
               type="button"
               onClick={() => nudge(1)}
-              className="w-10 h-10 rounded-full border border-[#E2B85A]/75 hover:border-[#F0CF7A] bg-white/10 hover:bg-white/20 text-[#F3F0E7] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full border-[1.5px] border-[#E8C35F] hover:border-[#FAF0B8] bg-[#D4AF37]/20 hover:bg-[#D4AF37]/38 text-[#F6DF8F] flex items-center justify-center transition-all cursor-pointer shadow-[0_6px_18px_rgba(184,134,42,0.28)]"
               aria-label="Rotate gallery left"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -315,7 +315,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
             <button
               type="button"
               onClick={() => setIsPaused((p) => !p)}
-              className="inline-flex items-center gap-2 rounded-full border border-[#E2B85A]/75 hover:border-[#F0CF7A] bg-white/10 hover:bg-white/20 text-[#F3F0E7] px-4 py-2 font-mono-label text-[9.5px] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#E8C35F] hover:border-[#FAF0B8] bg-[#D4AF37]/22 hover:bg-[#D4AF37]/40 text-[#F6DF8F] px-5 py-2 font-mono-label text-[9.5px] font-semibold transition-all cursor-pointer shadow-[0_6px_18px_rgba(184,134,42,0.28)]"
               aria-label={isPaused ? 'Resume rotation' : 'Pause rotation'}
             >
               {isPaused ? (
@@ -333,7 +333,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
             <button
               type="button"
               onClick={() => nudge(-1)}
-              className="w-10 h-10 rounded-full border border-[#E2B85A]/75 hover:border-[#F0CF7A] bg-white/10 hover:bg-white/20 text-[#F3F0E7] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full border-[1.5px] border-[#E8C35F] hover:border-[#FAF0B8] bg-[#D4AF37]/20 hover:bg-[#D4AF37]/38 text-[#F6DF8F] flex items-center justify-center transition-all cursor-pointer shadow-[0_6px_18px_rgba(184,134,42,0.28)]"
               aria-label="Rotate gallery right"
             >
               <ChevronRight className="w-4 h-4" />

@@ -23,9 +23,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onReplaySplash }) =>
         <div className="grid grid-cols-1 md:grid-cols-[1.2fr_0.7fr_0.7fr_1.1fr] gap-10 pb-14 border-b border-white/10">
           <div>
             <img
-              src="/assets/aistudio/Yashika_Boutique_Peacock_Emblem__1__12319b0a.png"
+              src="/assets/aistudio/yashika_boutique_no_background_eb08659a.webp"
               alt="Yashika Boutique"
-              className="h-16 w-auto drop-shadow-[0_0_16px_rgba(255,248,225,0.28)]"
+              className="h-20 w-auto drop-shadow-[0_10px_22px_rgba(226,184,90,0.28)]"
               draggable={false}
             />
             <p className="mt-4 text-[13.5px] leading-[1.65] text-[#F3F0E7]/65 max-w-[32ch]">
@@ -172,7 +172,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onReplaySplash }) =>
                 />
                 <button
                   type="submit"
-                  className="rounded-full bg-[#E2B85A] text-[#10201F] border border-[#F0CF7A]/85 px-4 py-2 font-mono-label text-[9.5px] font-medium cursor-pointer hover:bg-[#B8862A] hover:text-[#F3F0E7] transition-colors shrink-0"
+                  className="peacock-gold-btn rounded-full px-5 py-2 font-mono-label text-[9.5px] font-semibold cursor-pointer shrink-0"
                 >
                   Join
                 </button>

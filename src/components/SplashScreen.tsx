@@ -5,7 +5,7 @@ interface SplashScreenProps {
   onComplete: () => void;
 }
 
-const SPLASH_LOGO_SRC = '/assets/aistudio/Yashika_Boutique_Peacock_Emblem__1__12319b0a.png';
+const SPLASH_LOGO_SRC = '/assets/aistudio/yashika_boutique_no_background_eb08659a.webp';
 // Strict 3–5s total splash experience: starts exiting at 3.1s, gone by 3.65s
 const AUTO_DISMISS_MS = 3100;
 const EXIT_TRANSITION_MS = 550;
@@ -77,7 +77,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
         <button
           type="button"
           onClick={dismiss}
-          className="font-mono-label text-[9.5px] text-[#10201F]/80 hover:text-[#10201F] border border-[#C9A043]/85 hover:border-[#E2B85A] bg-white/80 rounded-full px-4 py-1.5 transition-colors cursor-pointer whitespace-nowrap"
+          className="frosted-pill font-mono-label text-[9.5px] text-[#6E4D11] hover:text-[#10201F] font-semibold rounded-full px-4 py-1.5 transition-all cursor-pointer whitespace-nowrap"
         >
           Skip
         </button>

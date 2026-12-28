@@ -194,16 +194,16 @@ export const SizeGuidePage: React.FC<SizeGuidePageProps> = ({ onBrowseShop }) =>
             >
               Find Your Exact Silhouette
             </h1>
-            <div className="inline-flex rounded-full border border-[#C9A043]/80 bg-white/70 p-1 self-start">
+            <div className="inline-flex rounded-full border-[1.5px] border-[#C99A2E] bg-[#FAF4E3]/90 p-1 self-start shadow-[0_4px_14px_rgba(184,134,42,0.16)]">
               {(['in', 'cm'] as Unit[]).map((u) => (
                 <button
                   key={u}
                   type="button"
                   onClick={() => handleUnitChange(u)}
-                  className={`px-4 py-1.5 rounded-full font-mono-label text-[10px] cursor-pointer transition-colors ${
+                  className={`px-4 py-1.5 rounded-full font-mono-label text-[10px] font-semibold cursor-pointer transition-all ${
                     unit === u
-                      ? 'bg-[var(--panel)] text-[#F3F0E7] border border-[#E2B85A]/75'
-                      : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
+                      ? 'peacock-gold-btn'
+                      : 'text-[#6E4D11] hover:text-[#10201F]'
                   }`}
                 >
                   {u === 'in' ? 'Inches' : 'Centimetres'}
@@ -227,10 +227,10 @@ export const SizeGuidePage: React.FC<SizeGuidePageProps> = ({ onBrowseShop }) =>
                     key={g}
                     type="button"
                     onClick={() => setGarment(g)}
-                    className={`rounded-full border px-4 py-2 font-mono-label text-[9.5px] cursor-pointer transition-colors ${
+                    className={`rounded-full border-[1.5px] px-4 py-2 font-mono-label text-[9.5px] font-semibold cursor-pointer transition-all ${
                       garment === g
-                        ? 'bg-[var(--panel)] border-[#E2B85A]/80 text-[#F3F0E7]'
-                        : 'bg-white border-[#C9A043]/75 hover:border-[#E2B85A] text-[var(--ink-2)] hover:bg-[var(--paper)]'
+                        ? 'peacock-gold-btn'
+                        : 'bg-[#FAF4E3]/80 border-[#C99A2E]/85 hover:border-[#E8C35F] text-[#6E4D11] hover:bg-[#F5E8C0]'
                     }`}
                   >
                     {g}
@@ -325,7 +325,7 @@ export const SizeGuidePage: React.FC<SizeGuidePageProps> = ({ onBrowseShop }) =>
               <button
                 type="button"
                 onClick={handleSave}
-                className="inline-flex items-center gap-2 rounded-full border border-[#C9A043]/90 hover:border-[#E2B85A] bg-transparent hover:bg-[var(--panel)] hover:text-[#F3F0E7] px-5 py-2.5 font-mono-label text-[9.5px] text-[var(--ink)] cursor-pointer transition-colors"
+                className="frosted-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono-label text-[9.5px] font-semibold text-[#6E4D11] hover:text-[#10201F] cursor-pointer transition-all"
               >
                 <BookmarkCheck className="w-3.5 h-3.5" />
                 <span>{savedNotice ? 'Saved to this device' : 'Save my measurements'}</span>

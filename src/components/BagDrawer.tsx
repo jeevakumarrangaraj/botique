@@ -91,7 +91,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full border border-[#C9A043]/85 hover:border-[#E2B85A] flex items-center justify-center text-[var(--ink)] hover:bg-white cursor-pointer transition-colors"
+            className="w-9 h-9 rounded-full border-[1.5px] border-[#C99A2E] hover:border-[#E8C35F] bg-[#FAF4E3] flex items-center justify-center text-[#8C6419] hover:bg-[#F5E8C0] cursor-pointer transition-colors"
             aria-label="Close shopping bag"
           >
             <X className="w-4 h-4" />
@@ -141,7 +141,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                   onClose();
                   onBrowseShop();
                 }}
-                className="mt-6 rounded-full border border-[#E2B85A]/80 hover:border-[#F0CF7A] bg-[var(--panel)] text-[#F3F0E7] px-6 py-2.5 font-mono-label text-[10px] cursor-pointer hover:bg-[var(--panel-2)] transition-colors"
+                className="peacock-gold-btn mt-6 rounded-full px-6 py-2.5 font-mono-label text-[10px] font-semibold cursor-pointer"
               >
                 Explore collection
               </button>
@@ -253,7 +253,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                 </div>
                 <button
                   type="submit"
-                  className="rounded-full border border-[#C9A043]/90 hover:border-[#E2B85A] px-4 py-2 font-mono-label text-[9.5px] text-[var(--ink)] hover:bg-[var(--panel)] hover:text-[#F3F0E7] transition-colors cursor-pointer"
+                  className="frosted-pill rounded-full px-4 py-2 font-mono-label text-[9.5px] font-semibold text-[#6E4D11] hover:text-[#10201F] transition-all cursor-pointer"
                 >
                   Apply
                 </button>

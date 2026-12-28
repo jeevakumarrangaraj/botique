@@ -345,7 +345,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 />
                 <button
                   type="submit"
-                  className="rounded-full border border-[#E2B85A]/80 hover:border-[#F0CF7A] bg-[var(--panel)] text-[#F3F0E7] px-5 py-2 font-mono-label text-[9.5px] cursor-pointer hover:bg-[var(--panel-2)] transition-colors"
+                  className="peacock-gold-btn rounded-full px-5 py-2 font-mono-label text-[9.5px] font-semibold cursor-pointer"
                 >
                   Check
                 </button>

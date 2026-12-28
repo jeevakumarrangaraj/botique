@@ -104,10 +104,10 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                     role="tab"
                     aria-selected={active}
                     onClick={() => onChangeFilters({ ...filters, category })}
-                    className={`px-4 py-2 rounded-full border font-mono-label text-[10px] whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                    className={`px-4 py-2 rounded-full border-[1.5px] font-mono-label text-[10px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-all ${
                       active
-                        ? 'bg-[var(--panel)] border-[#E2B85A]/80 text-[#F3F0E7]'
-                        : 'bg-white/60 text-[var(--ink-2)] border-[#C9A043]/75 hover:border-[#E2B85A] hover:bg-white'
+                        ? 'peacock-gold-btn'
+                        : 'bg-[#FAF4E3]/80 text-[#6E4D11] border-[#C99A2E]/85 hover:border-[#E8C35F] hover:bg-[#F5E8C0]'
                     }`}
                   >
                     {category}
@@ -246,7 +246,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-6 rounded-full border border-[#E2B85A]/80 hover:border-[#F0CF7A] bg-[var(--panel)] text-[#F3F0E7] px-6 py-2.5 font-mono-label text-[10px] cursor-pointer hover:bg-[var(--panel-2)] transition-colors"
+              className="peacock-gold-btn mt-6 rounded-full px-6 py-2.5 font-mono-label text-[10px] font-semibold cursor-pointer"
             >
               Reset all filters
             </button>

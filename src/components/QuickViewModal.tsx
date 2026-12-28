@@ -53,7 +53,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-8 h-8 rounded-full border border-[#C9A043]/85 hover:border-[#E2B85A] flex items-center justify-center text-[var(--ink)] hover:bg-white cursor-pointer"
+                className="w-8 h-8 rounded-full border-[1.5px] border-[#C99A2E] hover:border-[#E8C35F] bg-[#FAF4E3] flex items-center justify-center text-[#8C6419] hover:bg-[#F5E8C0] cursor-pointer transition-colors"
                 aria-label="Close quick view"
               >
                 <X className="w-4 h-4" />
@@ -96,7 +96,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
                 onClose();
                 onOpenProduct(product.slug);
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#C9A043]/85 hover:border-[#E2B85A] bg-white/70 px-5 py-3 font-mono-label text-[9.5px] text-[var(--ink)] hover:bg-white cursor-pointer"
+              className="frosted-pill inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-3 font-mono-label text-[9.5px] font-semibold text-[#6E4D11] hover:text-[#10201F] cursor-pointer transition-all"
             >
               <span>Full details</span>
               <ArrowRight className="w-3 h-3" />

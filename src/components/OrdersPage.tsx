@@ -39,7 +39,7 @@ export const OrdersPage: React.FC<OrdersPageProps> = ({
             <button
               type="button"
               onClick={onBrowseShop}
-              className="mt-6 rounded-full border border-[#E2B85A]/80 hover:border-[#F0CF7A] bg-[var(--panel)] text-[#F3F0E7] px-6 py-2.5 font-mono-label text-[10px] cursor-pointer transition-colors"
+              className="peacock-gold-btn mt-6 rounded-full px-6 py-2.5 font-mono-label text-[10px] font-semibold cursor-pointer"
             >
               Explore sarees
             </button>

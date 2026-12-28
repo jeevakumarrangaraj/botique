@@ -566,14 +566,14 @@ export const EditorialColumnShowcase = React.forwardRef<
             }}
           >
             <img
-              src="/assets/aistudio/Yashika_Boutique_Peacock_Emblem__1__12319b0a.png"
+              src="/assets/aistudio/yashika_boutique_no_background_eb08659a.webp"
               alt="Yashika Boutique"
               draggable={false}
               className={cn(
                 'shrink-0 object-contain',
-                isExpanded && 'drop-shadow-[0_0_12px_rgba(255,248,225,0.45)]'
+                isExpanded && 'drop-shadow-[0_6px_18px_rgba(226,184,90,0.4)]'
               )}
-              style={{ height: '3.6cqw', width: 'auto' }}
+              style={{ height: '4.1cqw', width: 'auto' }}
             />
           </button>
 

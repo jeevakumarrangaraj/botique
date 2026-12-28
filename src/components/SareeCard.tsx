@@ -161,10 +161,10 @@ export const SareeCard: React.FC<SareeCardProps> = ({
               ? `Remove ${product.name} from wishlist`
               : `Save ${product.name} to wishlist`
           }
-          className={`absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer ${
+          className={`absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer shadow-[0_4px_12px_rgba(184,134,42,0.24)] ${
             isWishlisted
-              ? 'bg-[var(--panel)] border-[#E2B85A] text-[#E2B85A]'
-              : 'bg-[#F3F0E7]/92 border-[#C9A043]/85 text-[var(--ink)] hover:bg-[var(--paper)] hover:border-[#E2B85A]'
+              ? 'bg-[var(--panel)] border-[#F6DF8F] text-[#F6DF8F]'
+              : 'bg-[linear-gradient(180deg,#FDF8E9,#F2E5BC)] border-[#C99A2E] text-[#8C6419] hover:border-[#E8C35F]'
           }`}
         >
           <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
@@ -173,8 +173,8 @@ export const SareeCard: React.FC<SareeCardProps> = ({
         {/* Bottom Action Strip or Inline 1-Tap Quick-Size Picker */}
         <div className="pointer-events-none absolute inset-x-3 bottom-3 opacity-100 sm:opacity-0 sm:translate-y-2 transition-all duration-250 sm:group-hover:opacity-100 sm:group-hover:translate-y-0">
           {showSizePicker && isTailored ? (
-            <div className="pointer-events-auto rounded-2xl bg-[#0F1D1C]/96 border border-[#E2B85A]/65 p-2 shadow-xl">
-              <p className="font-mono-label text-[8px] text-[#E2B85A] text-center mb-1.5">
+            <div className="pointer-events-auto rounded-2xl bg-[#0F1D1C]/96 border-[1.5px] border-[#E8C35F] p-2 shadow-xl">
+              <p className="font-mono-label text-[8px] text-[#F6DF8F] text-center mb-1.5">
                 Pick size to add instantly
               </p>
               <div className="grid grid-cols-5 gap-1">
@@ -183,7 +183,7 @@ export const SareeCard: React.FC<SareeCardProps> = ({
                     key={sz}
                     type="button"
                     onClick={() => confirmAdd(sz)}
-                    className="rounded-lg border border-[#E2B85A]/60 bg-white/10 hover:bg-[#E2B85A] text-[#F3F0E7] hover:text-[#10201F] py-1.5 font-mono-label text-[9px] font-semibold cursor-pointer transition-colors"
+                    className="rounded-lg border border-[#E8C35F]/85 bg-[#D4AF37]/18 hover:bg-[#E2B85A] text-[#F6DF8F] hover:text-[#10201F] py-1.5 font-mono-label text-[9px] font-semibold cursor-pointer transition-colors"
                   >
                     {sz}
                   </button>
@@ -195,10 +195,10 @@ export const SareeCard: React.FC<SareeCardProps> = ({
               <button
                 type="button"
                 onClick={handlePrimaryAction}
-                className={`pointer-events-auto flex-1 inline-flex items-center justify-center gap-1.5 rounded-full border py-2.5 px-3 font-mono-label text-[9.5px] cursor-pointer shadow-md transition-all duration-200 active:scale-95 ${
+                className={`pointer-events-auto flex-1 inline-flex items-center justify-center gap-1.5 rounded-full border-[1.5px] py-2.5 px-3 font-mono-label text-[9.5px] font-semibold cursor-pointer shadow-[0_8px_22px_rgba(184,134,42,0.34)] transition-all duration-200 active:scale-95 ${
                   justAddedLabel
-                    ? 'bg-[#0E7A5F] border-[#F0CF7A] text-[#F3F0E7]'
-                    : 'bg-[var(--panel)]/95 border-[#E2B85A]/80 hover:border-[#F0CF7A] hover:bg-[var(--panel-2)] text-[#F3F0E7]'
+                    ? 'bg-[#0E7A5F] border-[#F6DF8F] text-[#F6DF8F]'
+                    : 'peacock-gold-btn'
                 }`}
               >
                 {justAddedLabel ? (
@@ -217,7 +217,7 @@ export const SareeCard: React.FC<SareeCardProps> = ({
                 <button
                   type="button"
                   onClick={() => onQuickView(product)}
-                  className="pointer-events-auto flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full bg-[#F3F0E7]/95 text-[var(--ink)] border border-[#C9A043]/85 hover:border-[#E2B85A] hover:bg-white hover:scale-105 active:scale-95 transition-all cursor-pointer shadow-md"
+                  className="pointer-events-auto flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-[linear-gradient(180deg,#FDF8E9,#F2E5BC)] text-[#8C6419] border-[1.5px] border-[#C99A2E] hover:border-[#E8C35F] hover:scale-105 active:scale-95 transition-all cursor-pointer shadow-[0_6px_16px_rgba(184,134,42,0.28)]"
                   aria-label={`Quick view ${product.name}`}
                 >
                   <Eye className="w-3.5 h-3.5" />

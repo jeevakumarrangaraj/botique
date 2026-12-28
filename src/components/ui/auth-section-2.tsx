@@ -102,10 +102,10 @@ export default function AuthSectionTwo({
           />
           <div className="relative z-10 flex w-full max-w-[500px] flex-col items-center">
             <img
-              src="/assets/aistudio/Yashika_Boutique_Peacock_Emblem__1__12319b0a.png"
+              src="/assets/aistudio/yashika_boutique_no_background_eb08659a.webp"
               alt="Yashika Boutique"
               draggable={false}
-              className="h-16 w-auto drop-shadow-[0_0_20px_rgba(243,240,231,0.42)]"
+              className="h-20 w-auto drop-shadow-[0_10px_28px_rgba(226,184,90,0.34)]"
             />
 
             <div className="relative mt-7 grid w-full grid-cols-[1.5fr_1fr] gap-2.5 rounded-md">
@@ -155,7 +155,7 @@ export default function AuthSectionTwo({
                     setActiveIndex((c) => (c + 1) % ATELIER_IMAGES.length)
                   }
                   aria-label="Next atelier highlight"
-                  className="grid size-8 shrink-0 place-items-center rounded-full border border-[#E2B85A]/75 hover:border-[#F0CF7A] bg-[#E2B85A]/20 text-[#E2B85A] transition-colors hover:bg-[#E2B85A] hover:text-[#10201F] cursor-pointer"
+                  className="grid size-8 shrink-0 place-items-center rounded-full border-[1.5px] border-[#E8C35F] hover:border-[#FAF0B8] bg-[#D4AF37]/28 text-[#F6DF8F] transition-colors hover:bg-[#E2B85A] hover:text-[#10201F] cursor-pointer shadow-[0_4px_14px_rgba(184,134,42,0.28)]"
                 >
                   <ArrowRight className="size-4" />
                 </button>
@@ -231,7 +231,7 @@ export default function AuthSectionTwo({
                 <button
                   type="button"
                   onClick={onSignOut}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#C9A043]/85 bg-white px-5 py-3 font-mono-label text-[10px] text-[var(--ink)] hover:border-[#E2B85A] cursor-pointer transition-colors"
+                  className="frosted-pill inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-mono-label text-[10px] font-semibold text-[#6E4D11] hover:text-[#10201F] cursor-pointer transition-all"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Sign out</span>
@@ -240,7 +240,7 @@ export default function AuthSectionTwo({
             </div>
           ) : (
             <div className="mx-auto w-full max-w-[490px] text-center">
-              <div className="inline-flex rounded-full border border-[#C9A043]/80 bg-white/80 p-1 mb-6">
+              <div className="inline-flex rounded-full border-[1.5px] border-[#C99A2E] bg-[#FAF4E3]/90 p-1 mb-6 shadow-[0_4px_14px_rgba(184,134,42,0.16)]">
                 <button
                   type="button"
                   onClick={() => {
@@ -360,7 +360,7 @@ export default function AuthSectionTwo({
 
                 <button
                   type="submit"
-                  className="mt-5 flex h-12 w-full items-center justify-center rounded-full border border-[#E2B85A]/80 hover:border-[#F0CF7A] bg-[#0F1D1C] text-[13.5px] font-semibold text-[#F3F0E7] transition-colors hover:bg-[#172A28] cursor-pointer shadow-md"
+                  className="peacock-gold-btn mt-5 flex h-12 w-full items-center justify-center rounded-full text-[13.5px] font-bold cursor-pointer"
                 >
                   {mode === "signup" ? "Create atelier account" : "Sign in to atelier"}
                 </button>
@@ -448,7 +448,7 @@ function SocialButton({
     <button
       type="button"
       onClick={onClick}
-      className="flex h-10 items-center justify-center gap-2 rounded-full border border-[#C9A043]/85 bg-white px-4 text-[12.5px] font-medium text-[var(--ink)] transition-colors hover:border-[#E2B85A] cursor-pointer"
+      className="flex h-10 items-center justify-center gap-2 rounded-full border-[1.5px] border-[#C99A2E] hover:border-[#E8C35F] bg-[linear-gradient(180deg,#FDF8E9,#F2E5BC)] hover:bg-[linear-gradient(180deg,#FAF0CE,#EED898)] px-4 text-[12.5px] font-semibold text-[#10201F] transition-all cursor-pointer shadow-[inset_0_1px_0_rgba(255,251,228,0.85),0_4px_12px_rgba(184,134,42,0.14)]"
     >
       <span className="shrink-0">{icon}</span>
       <span className="whitespace-nowrap">{label}</span>

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Play, RotateCcw } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Play } from 'lucide-react';
 import { RoutePath } from '../types/store';
 import { Header } from './Header';
 
@@ -111,44 +111,12 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
       revealedRef.current = true;
       setIsRevealed(true);
     }
-    paintThumbnails();
-  }, [paintThumbnails]);
+  }, []);
 
   const fadeGhostWord = useCallback(() => {
     if (!fannedRef.current) {
       fannedRef.current = true;
       setIsFanned(true);
-    }
-  }, []);
-
-  const sampleBackdropColor = useCallback(() => {
-    const video = videoRef.current;
-    const heroEl = heroRef.current;
-    if (!video || !heroEl || !video.videoWidth || !video.videoHeight) return;
-    try {
-      const sampler = document.createElement('canvas');
-      sampler.width = 1;
-      sampler.height = 1;
-      const ctx = sampler.getContext('2d');
-      if (!ctx) return;
-      const sx = video.videoWidth * 0.94;
-      const sy = video.videoHeight * 0.12;
-      const sw = Math.max(1, video.videoWidth * 0.04);
-      const sh = Math.max(1, video.videoHeight * 0.04);
-      ctx.drawImage(video, sx, sy, sw, sh, 0, 0, 1, 1);
-      const data = ctx.getImageData(0, 0, 1, 1).data;
-      const [r, g, b, a] = data;
-      if (a > 200) {
-        const bgHex = `rgb(${r}, ${g}, ${b})`;
-        const gr = Math.round(r * 0.8);
-        const gg = Math.round(g * 0.8);
-        const gb = Math.round(b * 0.8);
-        const ghostHex = `rgb(${gr}, ${gg}, ${gb})`;
-        document.documentElement.style.setProperty('--bg', bgHex);
-        document.documentElement.style.setProperty('--ghost', ghostHex);
-      }
-    } catch {
-      // Fallback gracefully to CSS :root tokens when pixel readback is blocked
     }
   }, []);
 
@@ -205,6 +173,7 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
           // ignore seek errors
         }
         revealAll();
+        paintThumbnails();
       };
       if (video.readyState >= 2) {
         jumpToEnd();
@@ -215,19 +184,22 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
       return;
     }
 
-    const onLoadedData = () => {
-      sampleBackdropColor();
+    let playStarted = false;
+    const onCanPlay = () => {
+      if (playStarted) return;
+      playStarted = true;
       startPlayback();
     };
 
     const onTimeUpdate = () => {
-      if (video.currentTime > 0.05) {
-        setIsPlaying(true);
+      const t = video.currentTime;
+      if (t > 0.05) {
+        setIsPlaying((prev) => (prev ? prev : true));
       }
-      if (video.currentTime >= REVEAL_AT) {
+      if (!revealedRef.current && t >= REVEAL_AT) {
         revealAll();
       }
-      if (video.currentTime >= FAN_OPEN) {
+      if (!fannedRef.current && t >= FAN_OPEN) {
         fadeGhostWord();
       }
     };
@@ -235,6 +207,8 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
     const onEnded = () => {
       revealAll();
       fadeGhostWord();
+      // Paint small crop thumbnails only once after playback finishes so zero GPU readback stalls the video
+      window.setTimeout(() => paintThumbnails(), 80);
     };
 
     const onError = () => {
@@ -243,16 +217,16 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
       fadeGhostWord();
     };
 
-    video.addEventListener('loadeddata', onLoadedData);
+    video.addEventListener('canplay', onCanPlay, { once: true });
     video.addEventListener('timeupdate', onTimeUpdate);
     video.addEventListener('ended', onEnded);
     video.addEventListener('error', onError);
 
-    // If loadeddata already fired (readyState >= 2), start immediately
-    if (video.readyState >= 2) {
-      onLoadedData();
-    } else {
-      startPlayback();
+    // Wait for enough buffer before playing to prevent initial frame stutter
+    if (video.readyState >= 3) {
+      onCanPlay();
+    } else if (video.readyState >= 2) {
+      window.setTimeout(onCanPlay, 60);
     }
 
     // Hard 12s safety timeout so the hero is never left blank
@@ -262,39 +236,16 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
 
     return () => {
       window.clearTimeout(safetyTimer);
-      video.removeEventListener('loadeddata', onLoadedData);
+      video.removeEventListener('canplay', onCanPlay);
       video.removeEventListener('timeupdate', onTimeUpdate);
       video.removeEventListener('ended', onEnded);
       video.removeEventListener('error', onError);
     };
-  }, [active, fadeGhostWord, revealAll, sampleBackdropColor, startPlayback]);
+  }, [active, fadeGhostWord, paintThumbnails, revealAll, startPlayback]);
 
   const handleManualPlay = () => {
     setAutoplayBlocked(false);
     startPlayback();
-  };
-
-  const handleReplay = () => {
-    const video = videoRef.current;
-    revealedRef.current = false;
-    fannedRef.current = false;
-    thumbsDrawnRef.current = false;
-    setIsRevealed(false);
-    setIsFanned(false);
-    setThumbsVisible(false);
-    setAutoplayBlocked(false);
-    if (video) {
-      try {
-        video.currentTime = 0;
-      } catch {
-        // ignore seek error
-      }
-      setIsPlaying(true);
-      video.muted = true;
-      video.play().catch(() => {
-        setAutoplayBlocked(true);
-      });
-    }
   };
 
   return (
@@ -312,6 +263,8 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
         src={VIDEO_URL}
         muted
         playsInline
+        disablePictureInPicture
+        disableRemotePlayback
         preload="auto"
         crossOrigin="anonymous"
         className="peacock-video"
@@ -397,7 +350,7 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
                 className="peacock-gold-btn inline-flex items-center gap-3 rounded-full pl-6 pr-2.5 py-2.5 text-[13px] font-semibold cursor-pointer whitespace-nowrap"
               >
                 <span>Shop the collection</span>
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#10201F] text-[#F3F0E7]">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#10201F] text-[#F6DF8F] border border-[#F6DF8F]/75">
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </button>
@@ -405,10 +358,10 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('lookbook')}
-                className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--ink)] underline underline-offset-4 decoration-[var(--line)] hover:decoration-[var(--cobalt)] transition-colors cursor-pointer whitespace-nowrap"
+                className="frosted-pill inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-[12.5px] font-semibold text-[#10201F] hover:text-[#8C6419] hover:border-[#E8C35F] transition-colors cursor-pointer whitespace-nowrap"
               >
                 <span>Explore lookbook</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#8C6419]" />
               </button>
             </div>
           </div>
@@ -477,8 +430,8 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
                       ref={(el) => {
                         canvasRefs.current[idx] = el;
                       }}
-                      width={480}
-                      height={480}
+                      width={240}
+                      height={240}
                       data-crop={card.crop}
                       className={`h-full w-full object-cover transition-opacity duration-700 ${
                         thumbsVisible ? 'opacity-100' : 'opacity-0'
@@ -526,15 +479,6 @@ export const PeacockHero: React.FC<PeacockHeroProps> = ({
           <span className="frosted-pill rounded-full px-3.5 py-1 font-mono-label text-[9.5px] text-[var(--ink)] tabular-nums">
             Delhi NCR · 28.61° N
           </span>
-
-          <button
-            type="button"
-            onClick={handleReplay}
-            className="frosted-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono-label text-[9.5px] text-[var(--ink)] hover:bg-[var(--paper)] transition-colors cursor-pointer"
-          >
-            <RotateCcw className="w-3 h-3" />
-            <span>Replay intro</span>
-          </button>
         </div>
       </div>
     </section>

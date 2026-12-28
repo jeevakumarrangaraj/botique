@@ -11,6 +11,9 @@
   --ghost: #AEB7AD;
   --gold: #B8862A;
   --gold-2: #E2B85A;
+  --gold-rich: #D4AF37;
+  --gold-bright: #F6DF8F;
+  --gold-deep: #8C6419;
   --cobalt: #1F55A8;
   --emerald: #0E7A5F;
   --panel: #0F1D1C;
@@ -198,14 +201,18 @@ body {
   object-position: center 42%;
   z-index: 1;
   pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
 }
 
-/* Giant word behind the bird using mix-blend-mode: darken */
+/* Giant word behind the bird using mix-blend-mode: darken (GPU opacity only — no letter-spacing reflow) */
 .peacock-ghost-word {
   position: absolute;
   top: 20vh;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate3d(-50%, 0, 0);
   width: 100%;
   text-align: center;
   font-family: var(--font-serif);
@@ -219,22 +226,21 @@ body {
   pointer-events: none;
   user-select: none;
   white-space: nowrap;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 78%, rgba(0, 0, 0, 0.6) 92%, rgba(0, 0, 0, 0.35) 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 78%, rgba(0, 0, 0, 0.6) 92%, rgba(0, 0, 0, 0.35) 100%);
   opacity: 0;
-  letter-spacing: 0.01em;
-  transition: opacity 1.6s var(--ease-peacock), letter-spacing 2.4s var(--ease-peacock);
+  letter-spacing: -0.02em;
+  will-change: opacity, transform;
+  transition: opacity 1.1s var(--ease-peacock), transform 1.2s var(--ease-peacock);
 }
 
 .peacock-hero.is-playing .peacock-ghost-word {
   opacity: 1;
-  letter-spacing: -0.02em;
+  transform: translate3d(-50%, 0, 0);
 }
 
 .peacock-hero.is-fanned .peacock-ghost-word {
   opacity: 0;
-  letter-spacing: -0.02em;
-  transition: opacity 1.4s var(--ease-peacock);
+  transform: translate3d(-50%, -8px, 0);
+  transition: opacity 1.0s var(--ease-peacock), transform 1.0s var(--ease-peacock);
 }
 
 /* Legibility overlays using color-mix so they track sampled --bg */
@@ -267,23 +273,20 @@ body {
     );
 }
 
-/* Reveal stagger system */
+/* Reveal stagger system — pure GPU opacity + translate3d (no blur filter jank over video) */
 .rv {
   opacity: 0;
-  transform: translateY(18px);
-  filter: blur(6px);
+  transform: translate3d(0, 14px, 0);
   transition:
-    opacity 0.9s var(--ease-peacock),
-    transform 0.9s var(--ease-peacock),
-    filter 0.9s var(--ease-peacock);
-  transition-delay: calc(var(--d, 0) * 90ms);
+    opacity 0.65s var(--ease-peacock),
+    transform 0.65s var(--ease-peacock);
+  transition-delay: calc(var(--d, 0) * 65ms);
 }
 
 .peacock-hero.is-revealed .rv,
 .rv.is-in {
   opacity: 1;
-  transform: translateY(0);
-  filter: blur(0);
+  transform: translate3d(0, 0, 0);
 }
 
 .peacock-hero.is-reduced .rv,
@@ -293,22 +296,34 @@ body {
 }
 
 .peacock-gold-btn {
-  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-2) 100%);
-  color: #111816;
-  border: 1px solid rgba(240, 207, 122, 0.92);
-  box-shadow: 0 12px 30px rgba(184, 134, 42, 0.28);
-  transition: transform 0.2s var(--ease-peacock), box-shadow 0.2s var(--ease-peacock), filter 0.2s ease;
+  background: linear-gradient(135deg, #B8862A 0%, #E5C15C 40%, #F6DF8F 60%, #C49129 100%);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  color: #10201F;
+  border: 1.5px solid #F7E39A;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 224, 0.8),
+    inset 0 -1px 0 rgba(140, 100, 25, 0.45),
+    0 12px 30px rgba(184, 134, 42, 0.42);
+  transition:
+    transform 0.22s var(--ease-peacock),
+    box-shadow 0.22s var(--ease-peacock),
+    background-position 0.45s ease,
+    filter 0.2s ease;
 }
 
 .peacock-gold-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 36px rgba(184, 134, 42, 0.36);
-  filter: brightness(1.03);
+  background-position: 100% 50%;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 232, 0.92),
+    0 16px 38px rgba(184, 134, 42, 0.56);
+  filter: brightness(1.04);
 }
 
 .hero-card {
   background: var(--panel);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(226, 184, 90, 0.28);
   border-radius: 22px;
   box-shadow: 0 26px 60px rgba(16, 32, 31, 0.26);
 }
@@ -320,11 +335,13 @@ body {
     linear-gradient(145deg, #0D1C1B 0%, #152D2B 100%);
 }
 
+/* Satin champagne-gold pill — crisp zero-lag finish over live video */
 .frosted-pill {
-  background: color-mix(in srgb, var(--paper) 68%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(201, 160, 67, 0.85);
+  background: linear-gradient(180deg, rgba(252, 247, 230, 0.93) 0%, rgba(238, 226, 189, 0.9) 100%);
+  border: 1.5px solid #C99A2E;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 251, 228, 0.85),
+    0 6px 18px rgba(184, 134, 42, 0.2);
 }
 
 /* =========================================================

@@ -58,19 +58,19 @@ export const Header: React.FC<HeaderProps> = ({
             aria-label="Yashika Boutique Home"
           >
             <img
-              src="/assets/aistudio/Yashika_Boutique_Peacock_Emblem__1__12319b0a.png"
+              src="/assets/aistudio/yashika_boutique_no_background_eb08659a.webp"
               alt="Yashika Boutique"
-              className="h-11 sm:h-14 w-auto transition-transform duration-300 group-hover:scale-105"
+              className="h-12 sm:h-14 w-auto transition-transform duration-300 group-hover:scale-105"
               draggable={false}
             />
           </button>
 
           {/* Zone 2: Concise single-line nav links (hidden <=900px) */}
           <nav
-            className={`hidden min-[901px]:flex items-center gap-4 lg:gap-6 rounded-full border border-[#C9A043]/85 px-5 lg:px-6 py-2 transition-colors ${
+            className={`hidden min-[901px]:flex items-center gap-4 lg:gap-6 rounded-full border-[1.5px] border-[#C99A2E] px-5 lg:px-6 py-2 transition-colors shadow-[inset_0_1px_0_rgba(255,250,224,0.85),0_6px_22px_rgba(184,134,42,0.18)] ${
               isHeroOverlay
-                ? 'bg-[#E2E8E1]/72 backdrop-blur-md shadow-[0_6px_24px_rgba(16,32,31,0.08)]'
-                : 'bg-white/55'
+                ? 'bg-[linear-gradient(180deg,rgba(252,247,230,0.92),rgba(238,226,189,0.88))]'
+                : 'bg-[linear-gradient(180deg,rgba(253,249,237,0.95),rgba(241,231,198,0.88))]'
             }`}
             aria-label="Primary Navigation"
           >
@@ -84,8 +84,8 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={() => handleLink(item.route, item.hash)}
                   className={`font-mono-label text-[10px] py-0.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors border-b ${
                     isActive
-                      ? 'text-[var(--ink)] border-[var(--gold)]'
-                      : 'text-[var(--ink)]/85 border-transparent hover:text-[var(--ink)] hover:border-[var(--ink)]/30'
+                      ? 'text-[#6E4D11] border-[#B8862A] font-semibold'
+                      : 'text-[#10201F]/90 border-transparent hover:text-[#8C6419] hover:border-[#C99A2E]'
                   }`}
                 >
                   {item.label}
@@ -99,49 +99,41 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => handleLink('account')}
-              className={`hidden min-[901px]:inline-flex items-center gap-1.5 font-mono-label text-[10px] hover:text-[var(--cobalt)] rounded-full border border-[#C9A043]/85 hover:border-[#E2B85A] px-3 py-2 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
+              className={`hidden min-[901px]:inline-flex items-center gap-1.5 font-mono-label text-[10px] rounded-full border-[1.5px] border-[#C99A2E] hover:border-[#E8C35F] px-3.5 py-2 cursor-pointer whitespace-nowrap shrink-0 transition-all shadow-[inset_0_1px_0_rgba(255,250,224,0.85),0_4px_14px_rgba(184,134,42,0.16)] bg-[linear-gradient(180deg,rgba(252,247,230,0.94),rgba(238,225,186,0.9))] hover:bg-[linear-gradient(180deg,#FAF0CE,#EED898)] ${
                 currentRoute === 'account'
-                  ? 'text-[var(--cobalt)]'
-                  : 'text-[var(--ink)]'
-              } ${
-                isHeroOverlay
-                  ? 'bg-[#E2E8E1]/68 backdrop-blur-md'
-                  : 'bg-white/55'
+                  ? 'text-[#6E4D11] font-semibold'
+                  : 'text-[#10201F] hover:text-[#6E4D11]'
               }`}
               aria-label={memberName ? `Atelier account (${memberName})` : 'Atelier account'}
             >
-              <User className="w-3.5 h-3.5" strokeWidth={1.6} />
+              <User className="w-3.5 h-3.5 text-[#9A6F18]" strokeWidth={1.8} />
               <span>{memberName || 'Account'}</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleLink('wishlist')}
-              className={`hidden min-[901px]:inline-flex items-center gap-1.5 font-mono-label text-[10px] text-[var(--ink)] hover:text-[var(--cobalt)] rounded-full border border-[#C9A043]/85 hover:border-[#E2B85A] px-3 py-2 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
-                isHeroOverlay
-                  ? 'bg-[#E2E8E1]/68 backdrop-blur-md'
-                  : 'bg-white/55'
-              }`}
+              className="hidden min-[901px]:inline-flex items-center gap-1.5 font-mono-label text-[10px] text-[#10201F] hover:text-[#6E4D11] rounded-full border-[1.5px] border-[#C99A2E] hover:border-[#E8C35F] px-3.5 py-2 cursor-pointer whitespace-nowrap shrink-0 transition-all shadow-[inset_0_1px_0_rgba(255,250,224,0.85),0_4px_14px_rgba(184,134,42,0.16)] bg-[linear-gradient(180deg,rgba(252,247,230,0.94),rgba(238,225,186,0.9))] hover:bg-[linear-gradient(180deg,#FAF0CE,#EED898)]"
               aria-label={`Saved wishlist (${wishlistCount} items)`}
             >
-              <Heart className="w-3.5 h-3.5" strokeWidth={1.6} />
+              <Heart className="w-3.5 h-3.5 text-[#9A6F18]" strokeWidth={1.8} />
               <span>Saved{wishlistCount > 0 ? ` (${wishlistCount})` : ''}</span>
             </button>
 
             <button
               type="button"
               onClick={onOpenBag}
-              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[var(--panel)] text-[var(--paper)] hover:bg-[var(--panel-2)] border border-[#E2B85A]/80 hover:border-[#F0CF7A] px-3 sm:px-5 py-2 sm:py-2.5 font-mono-label text-[9.5px] sm:text-[10px] cursor-pointer whitespace-nowrap shrink-0 transition-colors shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
+              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[linear-gradient(135deg,#0F1D1C_0%,#1B2F2B_100%)] text-[#F6DF8F] hover:from-[#1B2F2B] hover:to-[#243B35] border-[1.5px] border-[#E8C35F] hover:border-[#FAF0B8] px-3 sm:px-5 py-2 sm:py-2.5 font-mono-label text-[9.5px] sm:text-[10px] font-medium cursor-pointer whitespace-nowrap shrink-0 transition-all shadow-[inset_0_1px_0_rgba(246,223,143,0.34),0_6px_20px_rgba(184,134,42,0.34)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
               aria-label={`Open shopping bag (${bagCount} items)`}
             >
-              <ShoppingBag className="w-3.5 h-3.5 shrink-0" strokeWidth={1.7} />
+              <ShoppingBag className="w-3.5 h-3.5 shrink-0 text-[#F6DF8F]" strokeWidth={1.8} />
               <span>Bag ({bagCount})</span>
             </button>
 
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="min-[901px]:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#C9A043]/85 hover:border-[#E2B85A] text-[var(--ink)] bg-[var(--paper)]/85 backdrop-blur-sm cursor-pointer shrink-0 transition-colors"
+              className="min-[901px]:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border-[1.5px] border-[#C99A2E] hover:border-[#E8C35F] text-[#8C6419] bg-[linear-gradient(180deg,rgba(252,247,230,0.94),rgba(238,225,186,0.9))] cursor-pointer shrink-0 transition-colors shadow-[0_4px_12px_rgba(184,134,42,0.2)]"
               aria-label="Open navigation menu"
             >
               <Menu className="w-4 h-4" />
@@ -166,15 +158,15 @@ export const Header: React.FC<HeaderProps> = ({
             <div>
               <div className="flex items-center justify-between pb-6 border-b border-[var(--line)]">
                 <img
-                  src="/assets/aistudio/Yashika_Boutique_Peacock_Emblem__1__12319b0a.png"
+                  src="/assets/aistudio/yashika_boutique_no_background_eb08659a.webp"
                   alt="Yashika Boutique"
-                  className="h-11 w-auto"
+                  className="h-12 w-auto"
                   draggable={false}
                 />
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}
-                  className="w-9 h-9 rounded-full border border-[#C9A043]/85 hover:border-[#E2B85A] flex items-center justify-center text-[var(--ink)] cursor-pointer transition-colors"
+                  className="w-9 h-9 rounded-full border-[1.5px] border-[#C99A2E] hover:border-[#E8C35F] bg-[#FAF4E3] flex items-center justify-center text-[#8C6419] cursor-pointer transition-colors"
                   aria-label="Close navigation menu"
                 >
                   <X className="w-4 h-4" />
