@@ -70,8 +70,22 @@ export const ThreeSilkCanvas: React.FC<ThreeSilkCanvasProps> = ({
       const height = container.clientHeight || window.innerHeight;
 
       const scene = new THREE.Scene();
+      const baseZ = isSplash ? 10.6 : 12.6;
+      const computeResponsiveFit = (w: number, h: number) => {
+        const aspect = w / Math.max(1, h);
+        if (aspect < 1) {
+          return {
+            z: baseZ / Math.max(0.72, Math.sqrt(aspect)),
+            scale: Math.max(0.51, Math.min(0.95, aspect * 1.12)),
+          };
+        }
+        return { z: baseZ, scale: 1 };
+      };
+      const initialFit = computeResponsiveFit(width, height);
+      let targetLayoutScale = initialFit.scale;
+
       const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 60);
-      camera.position.set(0, 0, isSplash ? 10.6 : 12.6);
+      camera.position.set(0, 0, initialFit.z);
 
       let renderer: THREE.WebGLRenderer;
       try {
@@ -237,7 +251,10 @@ export const ThreeSilkCanvas: React.FC<ThreeSilkCanvasProps> = ({
         if (!container) return;
         const w = container.clientWidth || window.innerWidth;
         const h = container.clientHeight || window.innerHeight;
+        const fit = computeResponsiveFit(w, h);
+        targetLayoutScale = fit.scale;
         camera.aspect = w / h;
+        camera.position.z = fit.z;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
       };
@@ -277,7 +294,8 @@ export const ThreeSilkCanvas: React.FC<ThreeSilkCanvasProps> = ({
         pointer.y = THREE.MathUtils.damp(pointer.y, pointer.ty, 3.6, dt);
 
         const easeIn = Math.min(1, t / 0.85);
-        sculpture.scale.setScalar(isSplash ? 0.9 + 0.1 * (1 - Math.pow(1 - easeIn, 3)) : 1);
+        const introFactor = isSplash ? 0.9 + 0.1 * (1 - Math.pow(1 - easeIn, 3)) : 1;
+        sculpture.scale.setScalar(targetLayoutScale * introFactor);
 
         sculpture.rotation.y = pointer.x * 0.24 + Math.sin(t * 0.42) * 0.09;
         sculpture.rotation.x = pointer.y * 0.15;

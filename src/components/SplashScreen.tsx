@@ -65,19 +65,19 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
 
       {/* Hairline antique gold frame */}
       <div
-        className="pointer-events-none absolute inset-4 sm:inset-7 rounded-[28px] border border-[#B8862A]/22"
+        className="pointer-events-none absolute inset-3 sm:inset-7 rounded-[22px] sm:rounded-[28px] border border-[#B8862A]/22"
         aria-hidden="true"
       />
 
       {/* Top minimal header */}
-      <div className="relative z-10 w-full flex items-center justify-between px-8 sm:px-12 pt-7">
-        <span className="font-mono-label text-[9.5px] text-[#4E5E58]">
-          Yashika Atelier · Est. Delhi NCR
+      <div className="relative z-10 w-full flex items-center justify-between gap-2 px-6 sm:px-12 pt-5 sm:pt-7">
+        <span className="font-mono-label text-[8px] sm:text-[9.5px] text-[#4E5E58] truncate">
+          Yashika Atelier · Delhi NCR
         </span>
         <button
           type="button"
           onClick={dismiss}
-          className="frosted-pill font-mono-label text-[9.5px] text-[#6E4D11] hover:text-[#10201F] font-semibold rounded-full px-4 py-1.5 transition-all cursor-pointer whitespace-nowrap"
+          className="frosted-pill font-mono-label text-[8.5px] sm:text-[9.5px] text-[#6E4D11] hover:text-[#10201F] font-semibold rounded-full px-3 sm:px-4 py-1 sm:py-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0"
         >
           Skip
         </button>
@@ -86,7 +86,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
       {/* Center instant-paint transparent Peacock Emblem with 3D pointer tilt */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 text-center">
         <div
-          className="splash-logo-instant relative w-full max-w-[440px] sm:max-w-[540px] md:max-w-[600px]"
+          className="splash-logo-instant relative w-full max-w-[205px] sm:max-w-[440px] md:max-w-[560px]"
           style={{
             transform: `perspective(1200px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
             transition: 'transform 0.22s cubic-bezier(0.2, 0.7, 0.1, 1)',
@@ -98,22 +98,25 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
             loading="eager"
             decoding="sync"
             fetchPriority="high"
-            className="w-full h-auto select-none pointer-events-none drop-shadow-[0_18px_36px_rgba(14,50,90,0.16)]"
+            className="w-full h-auto select-none pointer-events-none drop-shadow-[0_14px_28px_rgba(14,50,90,0.16)] sm:drop-shadow-[0_18px_36px_rgba(14,50,90,0.16)]"
             draggable={false}
           />
         </div>
 
-        <p className="splash-subline-instant font-mono-label text-[10px] sm:text-[11px] text-[#2E3D3A] mt-3 max-w-[46ch]">
-          Heirloom Kanjeevaram · Banarasi · Chanderi · Bridal Silk
+        <p className="splash-subline-instant font-mono-label text-[7.5px] sm:text-[10.5px] leading-[1.65] text-[#2E3D3A] mt-3 sm:mt-4 sm:max-w-[46ch]">
+          <span className="whitespace-nowrap">Heirloom Kanjeevaram · Banarasi</span>
+          <span className="hidden sm:inline"> · </span>
+          <br className="sm:hidden" />
+          <span className="whitespace-nowrap">Chanderi · Bridal Silk</span>
         </p>
       </div>
 
       {/* Fast 3.1s auto-dismiss gold progress hairline */}
-      <div className="relative z-10 pb-8 px-8 w-full flex flex-col items-center gap-2.5">
-        <div className="w-44 sm:w-56 h-[2px] rounded-full bg-[#10201F]/12 overflow-hidden">
+      <div className="relative z-10 pb-6 sm:pb-8 px-6 sm:px-8 w-full flex flex-col items-center gap-2 sm:gap-2.5">
+        <div className="w-36 sm:w-56 h-[2px] rounded-full bg-[#10201F]/12 overflow-hidden">
           <div className="splash-bar-fill-fast h-full bg-gradient-to-r from-[#0E4696] via-[#0A7C66] to-[#C9962E]" />
         </div>
-        <span className="font-mono-label text-[8.5px] text-[#4E5E58]/80">
+        <span className="font-mono-label text-[8px] sm:text-[8.5px] text-[#4E5E58]/80">
           Opening the atelier
         </span>
       </div>
