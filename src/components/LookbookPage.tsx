@@ -74,7 +74,7 @@ export const LookbookPage: React.FC<LookbookPageProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenProduct(story.productSlug)}
-                  className="mt-7 inline-flex items-center gap-2 rounded-full bg-[var(--panel)] text-[#F3F0E7] px-6 py-3 font-mono-label text-[10px] hover:bg-[var(--panel-2)] transition-colors cursor-pointer"
+                  className="mt-7 inline-flex items-center gap-2 rounded-full border border-[#E2B85A]/80 hover:border-[#F0CF7A] bg-[var(--panel)] text-[#F3F0E7] px-6 py-3 font-mono-label text-[10px] hover:bg-[var(--panel-2)] transition-colors cursor-pointer"
                 >
                   <span>Shop featured drape</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />

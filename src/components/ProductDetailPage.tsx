@@ -196,8 +196,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                       onClick={() => setSelectedVariantId(variant.id)}
                       className={`inline-flex items-center gap-2.5 rounded-full px-4 py-2 border text-[12.5px] cursor-pointer transition-colors ${
                         selected
-                          ? 'border-[var(--panel)] bg-white text-[var(--ink)] font-medium shadow-xs'
-                          : 'border-[var(--line)] bg-white/40 text-[var(--ink-2)] hover:bg-white/80'
+                          ? 'border-[#C9A043] bg-white text-[var(--ink)] font-medium shadow-xs'
+                          : 'border-[#C9A043]/60 hover:border-[#E2B85A] bg-white/40 text-[var(--ink-2)] hover:bg-white/80'
                       }`}
                     >
                       <span
@@ -234,8 +234,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                       onClick={() => setBlouseOption(opt)}
                       className={`rounded-[14px] border px-4 py-3 text-left text-[13px] cursor-pointer transition-colors ${
                         selected
-                          ? 'border-[var(--panel)] bg-[var(--panel)] text-[#F3F0E7]'
-                          : 'border-[var(--line)] bg-white/50 text-[var(--ink-2)] hover:bg-white'
+                          ? 'border-[#E2B85A] bg-[var(--panel)] text-[#F3F0E7]'
+                          : 'border-[#C9A043]/65 hover:border-[#E2B85A] bg-white/50 text-[var(--ink-2)] hover:bg-white'
                       }`}
                     >
                       {opt}
@@ -309,8 +309,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 onClick={() => onToggleWishlist(product.id)}
                 className={`flex h-12 w-12 items-center justify-center rounded-full border cursor-pointer transition-colors ${
                   isWishlisted
-                    ? 'bg-[var(--panel)] border-[var(--panel)] text-[#E2B85A]'
-                    : 'bg-white/70 border-[var(--line)] text-[var(--ink)] hover:bg-white'
+                    ? 'bg-[var(--panel)] border-[#E2B85A] text-[#E2B85A]'
+                    : 'bg-white/70 border-[#C9A043]/85 hover:border-[#E2B85A] text-[var(--ink)] hover:bg-white'
                 }`}
                 aria-label={
                   isWishlisted ? 'Remove from saved sarees' : 'Save this saree'
@@ -345,7 +345,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 />
                 <button
                   type="submit"
-                  className="rounded-full bg-[var(--panel)] text-[#F3F0E7] px-5 py-2 font-mono-label text-[9.5px] cursor-pointer hover:bg-[var(--panel-2)]"
+                  className="rounded-full border border-[#E2B85A]/80 hover:border-[#F0CF7A] bg-[var(--panel)] text-[#F3F0E7] px-5 py-2 font-mono-label text-[9.5px] cursor-pointer hover:bg-[var(--panel-2)] transition-colors"
                 >
                   Check
                 </button>

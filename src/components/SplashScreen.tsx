@@ -77,7 +77,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
         <button
           type="button"
           onClick={dismiss}
-          className="font-mono-label text-[9.5px] text-[#10201F]/75 hover:text-[#10201F] border border-[#10201F]/18 hover:border-[#B8862A]/70 bg-white/75 rounded-full px-4 py-1.5 transition-colors cursor-pointer whitespace-nowrap"
+          className="font-mono-label text-[9.5px] text-[#10201F]/80 hover:text-[#10201F] border border-[#C9A043]/85 hover:border-[#E2B85A] bg-white/80 rounded-full px-4 py-1.5 transition-colors cursor-pointer whitespace-nowrap"
         >
           Skip
         </button>

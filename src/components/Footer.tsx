@@ -172,7 +172,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onReplaySplash }) =>
                 />
                 <button
                   type="submit"
-                  className="rounded-full bg-[#E2B85A] text-[#10201F] px-4 py-2 font-mono-label text-[9.5px] font-medium cursor-pointer hover:bg-[#B8862A] hover:text-[#F3F0E7] transition-colors shrink-0"
+                  className="rounded-full bg-[#E2B85A] text-[#10201F] border border-[#F0CF7A]/85 px-4 py-2 font-mono-label text-[9.5px] font-medium cursor-pointer hover:bg-[#B8862A] hover:text-[#F3F0E7] transition-colors shrink-0"
                 >
                   Join
                 </button>

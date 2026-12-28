@@ -494,7 +494,7 @@ export const DroppingCardsStack: React.FC<DroppingCardsStackProps> = ({
               type="button"
               onClick={handlePrev}
               aria-label="Previous craft card"
-              className="w-11 h-11 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 text-[#F3F0E7] flex items-center justify-center transition-transform hover:scale-105 cursor-pointer"
+              className="w-11 h-11 rounded-full border border-[#E2B85A]/75 hover:border-[#F0CF7A] bg-white/10 hover:bg-white/20 text-[#F3F0E7] flex items-center justify-center transition-transform hover:scale-105 cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -502,7 +502,7 @@ export const DroppingCardsStack: React.FC<DroppingCardsStackProps> = ({
               type="button"
               onClick={handleNext}
               aria-label="Next craft card"
-              className="w-11 h-11 rounded-full bg-[#F3F0E7] hover:bg-[#E2B85A] text-[#10201F] flex items-center justify-center transition-all hover:scale-105 cursor-pointer"
+              className="w-11 h-11 rounded-full border border-[#C9A043]/90 bg-[#F3F0E7] hover:bg-[#E2B85A] text-[#10201F] flex items-center justify-center transition-all hover:scale-105 cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -577,8 +577,8 @@ export const DroppingCardsStack: React.FC<DroppingCardsStackProps> = ({
                     style={{
                       borderColor:
                         card.ink === '#F3F0E7'
-                          ? 'rgba(243,240,231,0.35)'
-                          : 'rgba(16,32,31,0.28)',
+                          ? 'rgba(226,184,90,0.78)'
+                          : 'rgba(184,134,42,0.82)',
                       color: card.ink,
                       backgroundColor:
                         card.ink === '#F3F0E7'

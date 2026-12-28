@@ -194,7 +194,7 @@ export const SizeGuidePage: React.FC<SizeGuidePageProps> = ({ onBrowseShop }) =>
             >
               Find Your Exact Silhouette
             </h1>
-            <div className="inline-flex rounded-full border border-[var(--line)] bg-white/70 p-1 self-start">
+            <div className="inline-flex rounded-full border border-[#C9A043]/80 bg-white/70 p-1 self-start">
               {(['in', 'cm'] as Unit[]).map((u) => (
                 <button
                   key={u}
@@ -202,7 +202,7 @@ export const SizeGuidePage: React.FC<SizeGuidePageProps> = ({ onBrowseShop }) =>
                   onClick={() => handleUnitChange(u)}
                   className={`px-4 py-1.5 rounded-full font-mono-label text-[10px] cursor-pointer transition-colors ${
                     unit === u
-                      ? 'bg-[var(--panel)] text-[#F3F0E7]'
+                      ? 'bg-[var(--panel)] text-[#F3F0E7] border border-[#E2B85A]/75'
                       : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                   }`}
                 >
@@ -227,10 +227,10 @@ export const SizeGuidePage: React.FC<SizeGuidePageProps> = ({ onBrowseShop }) =>
                     key={g}
                     type="button"
                     onClick={() => setGarment(g)}
-                    className={`rounded-full px-4 py-2 font-mono-label text-[9.5px] cursor-pointer transition-colors ${
+                    className={`rounded-full border px-4 py-2 font-mono-label text-[9.5px] cursor-pointer transition-colors ${
                       garment === g
-                        ? 'bg-[var(--panel)] text-[#F3F0E7]'
-                        : 'bg-white border border-[var(--line)] text-[var(--ink-2)] hover:bg-[var(--paper)]'
+                        ? 'bg-[var(--panel)] border-[#E2B85A]/80 text-[#F3F0E7]'
+                        : 'bg-white border-[#C9A043]/75 hover:border-[#E2B85A] text-[var(--ink-2)] hover:bg-[var(--paper)]'
                     }`}
                   >
                     {g}
@@ -325,7 +325,7 @@ export const SizeGuidePage: React.FC<SizeGuidePageProps> = ({ onBrowseShop }) =>
               <button
                 type="button"
                 onClick={handleSave}
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--ink)] bg-transparent hover:bg-[var(--panel)] hover:text-[#F3F0E7] px-5 py-2.5 font-mono-label text-[9.5px] text-[var(--ink)] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-[#C9A043]/90 hover:border-[#E2B85A] bg-transparent hover:bg-[var(--panel)] hover:text-[#F3F0E7] px-5 py-2.5 font-mono-label text-[9.5px] text-[var(--ink)] cursor-pointer transition-colors"
               >
                 <BookmarkCheck className="w-3.5 h-3.5" />
                 <span>{savedNotice ? 'Saved to this device' : 'Save my measurements'}</span>

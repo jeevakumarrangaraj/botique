@@ -532,7 +532,7 @@ export default function App() {
               setBagToast(null);
               setBagOpen(true);
             }}
-            className="rounded-full bg-[#E2B85A] hover:bg-[#B8862A] text-[#10201F] hover:text-[#F3F0E7] px-3 py-1.5 font-mono-label text-[9px] font-semibold cursor-pointer transition-colors shrink-0 whitespace-nowrap"
+            className="rounded-full border border-[#F0CF7A]/90 bg-[#E2B85A] hover:bg-[#B8862A] text-[#10201F] hover:text-[#F3F0E7] px-3 py-1.5 font-mono-label text-[9px] font-semibold cursor-pointer transition-colors shrink-0 whitespace-nowrap"
           >
             View bag
           </button>

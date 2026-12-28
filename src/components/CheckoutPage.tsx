@@ -141,7 +141,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             <button
               type="button"
               onClick={onBackToShop}
-              className="rounded-full border border-[var(--line)] bg-white px-6 py-3 font-mono-label text-[10px] text-[var(--ink)] hover:bg-[var(--paper)] cursor-pointer"
+              className="rounded-full border border-[#C9A043]/85 hover:border-[#E2B85A] bg-white px-6 py-3 font-mono-label text-[10px] text-[var(--ink)] hover:bg-[var(--paper)] cursor-pointer transition-colors"
             >
               Continue shopping
             </button>
@@ -163,7 +163,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
         <button
           type="button"
           onClick={onBackToShop}
-          className="mt-6 rounded-full bg-[var(--panel)] text-[#F3F0E7] px-7 py-3 font-mono-label text-[10px] cursor-pointer"
+          className="mt-6 rounded-full border border-[#E2B85A]/80 hover:border-[#F0CF7A] bg-[var(--panel)] text-[#F3F0E7] px-7 py-3 font-mono-label text-[10px] cursor-pointer transition-colors"
         >
           Browse sarees
         </button>

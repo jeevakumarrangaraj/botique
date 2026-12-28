@@ -295,6 +295,7 @@ body {
 .peacock-gold-btn {
   background: linear-gradient(135deg, var(--gold) 0%, var(--gold-2) 100%);
   color: #111816;
+  border: 1px solid rgba(240, 207, 122, 0.92);
   box-shadow: 0 12px 30px rgba(184, 134, 42, 0.28);
   transition: transform 0.2s var(--ease-peacock), box-shadow 0.2s var(--ease-peacock), filter 0.2s ease;
 }
@@ -320,10 +321,10 @@ body {
 }
 
 .frosted-pill {
-  background: color-mix(in srgb, var(--paper) 64%, transparent);
+  background: color-mix(in srgb, var(--paper) 68%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--line);
+  border: 1px solid rgba(201, 160, 67, 0.85);
 }
 
 /* =========================================================

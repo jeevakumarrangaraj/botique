@@ -67,10 +67,10 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Zone 2: Concise single-line nav links (hidden <=900px) */}
           <nav
-            className={`hidden min-[901px]:flex items-center gap-4 lg:gap-6 ${
+            className={`hidden min-[901px]:flex items-center gap-4 lg:gap-6 rounded-full border border-[#C9A043]/85 px-5 lg:px-6 py-2 transition-colors ${
               isHeroOverlay
-                ? 'rounded-full bg-[#E2E8E1]/68 backdrop-blur-md border border-[var(--line-soft)] px-5 lg:px-6 py-2 shadow-[0_6px_24px_rgba(16,32,31,0.06)]'
-                : ''
+                ? 'bg-[#E2E8E1]/72 backdrop-blur-md shadow-[0_6px_24px_rgba(16,32,31,0.08)]'
+                : 'bg-white/55'
             }`}
             aria-label="Primary Navigation"
           >
@@ -99,14 +99,14 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => handleLink('account')}
-              className={`hidden min-[901px]:inline-flex items-center gap-1.5 font-mono-label text-[10px] hover:text-[var(--cobalt)] px-2.5 py-2 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
+              className={`hidden min-[901px]:inline-flex items-center gap-1.5 font-mono-label text-[10px] hover:text-[var(--cobalt)] rounded-full border border-[#C9A043]/85 hover:border-[#E2B85A] px-3 py-2 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
                 currentRoute === 'account'
                   ? 'text-[var(--cobalt)]'
                   : 'text-[var(--ink)]'
               } ${
                 isHeroOverlay
-                  ? 'rounded-full bg-[#E2E8E1]/60 backdrop-blur-md px-3 py-2 border border-[var(--line-soft)]'
-                  : ''
+                  ? 'bg-[#E2E8E1]/68 backdrop-blur-md'
+                  : 'bg-white/55'
               }`}
               aria-label={memberName ? `Atelier account (${memberName})` : 'Atelier account'}
             >
@@ -117,10 +117,10 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => handleLink('wishlist')}
-              className={`hidden min-[901px]:inline-flex items-center gap-1.5 font-mono-label text-[10px] text-[var(--ink)] hover:text-[var(--cobalt)] px-2.5 py-2 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
+              className={`hidden min-[901px]:inline-flex items-center gap-1.5 font-mono-label text-[10px] text-[var(--ink)] hover:text-[var(--cobalt)] rounded-full border border-[#C9A043]/85 hover:border-[#E2B85A] px-3 py-2 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
                 isHeroOverlay
-                  ? 'rounded-full bg-[#E2E8E1]/60 backdrop-blur-md px-3 py-2 border border-[var(--line-soft)]'
-                  : ''
+                  ? 'bg-[#E2E8E1]/68 backdrop-blur-md'
+                  : 'bg-white/55'
               }`}
               aria-label={`Saved wishlist (${wishlistCount} items)`}
             >
@@ -131,7 +131,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={onOpenBag}
-              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[var(--panel)] text-[var(--paper)] hover:bg-[var(--panel-2)] px-3 sm:px-5 py-2 sm:py-2.5 font-mono-label text-[9.5px] sm:text-[10px] cursor-pointer whitespace-nowrap shrink-0 transition-colors shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
+              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[var(--panel)] text-[var(--paper)] hover:bg-[var(--panel-2)] border border-[#E2B85A]/80 hover:border-[#F0CF7A] px-3 sm:px-5 py-2 sm:py-2.5 font-mono-label text-[9.5px] sm:text-[10px] cursor-pointer whitespace-nowrap shrink-0 transition-colors shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
               aria-label={`Open shopping bag (${bagCount} items)`}
             >
               <ShoppingBag className="w-3.5 h-3.5 shrink-0" strokeWidth={1.7} />
@@ -141,7 +141,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="min-[901px]:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-[var(--line)] text-[var(--ink)] bg-[var(--paper)]/85 backdrop-blur-sm cursor-pointer shrink-0"
+              className="min-[901px]:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#C9A043]/85 hover:border-[#E2B85A] text-[var(--ink)] bg-[var(--paper)]/85 backdrop-blur-sm cursor-pointer shrink-0 transition-colors"
               aria-label="Open navigation menu"
             >
               <Menu className="w-4 h-4" />
@@ -174,7 +174,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}
-                  className="w-9 h-9 rounded-full border border-[var(--line)] flex items-center justify-center text-[var(--ink)] cursor-pointer"
+                  className="w-9 h-9 rounded-full border border-[#C9A043]/85 hover:border-[#E2B85A] flex items-center justify-center text-[var(--ink)] cursor-pointer transition-colors"
                   aria-label="Close navigation menu"
                 >
                   <X className="w-4 h-4" />

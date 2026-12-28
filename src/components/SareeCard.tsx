@@ -163,8 +163,8 @@ export const SareeCard: React.FC<SareeCardProps> = ({
           }
           className={`absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer ${
             isWishlisted
-              ? 'bg-[var(--panel)] border-[var(--panel)] text-[#E2B85A]'
-              : 'bg-[#F3F0E7]/92 border-[var(--line-soft)] text-[var(--ink)] hover:bg-[var(--paper)]'
+              ? 'bg-[var(--panel)] border-[#E2B85A] text-[#E2B85A]'
+              : 'bg-[#F3F0E7]/92 border-[#C9A043]/85 text-[var(--ink)] hover:bg-[var(--paper)] hover:border-[#E2B85A]'
           }`}
         >
           <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
@@ -173,7 +173,7 @@ export const SareeCard: React.FC<SareeCardProps> = ({
         {/* Bottom Action Strip or Inline 1-Tap Quick-Size Picker */}
         <div className="pointer-events-none absolute inset-x-3 bottom-3 opacity-100 sm:opacity-0 sm:translate-y-2 transition-all duration-250 sm:group-hover:opacity-100 sm:group-hover:translate-y-0">
           {showSizePicker && isTailored ? (
-            <div className="pointer-events-auto rounded-2xl bg-[#0F1D1C]/96 border border-[#E2B85A]/45 p-2 shadow-xl">
+            <div className="pointer-events-auto rounded-2xl bg-[#0F1D1C]/96 border border-[#E2B85A]/65 p-2 shadow-xl">
               <p className="font-mono-label text-[8px] text-[#E2B85A] text-center mb-1.5">
                 Pick size to add instantly
               </p>
@@ -183,7 +183,7 @@ export const SareeCard: React.FC<SareeCardProps> = ({
                     key={sz}
                     type="button"
                     onClick={() => confirmAdd(sz)}
-                    className="rounded-lg bg-white/10 hover:bg-[#E2B85A] text-[#F3F0E7] hover:text-[#10201F] py-1.5 font-mono-label text-[9px] font-semibold cursor-pointer transition-colors"
+                    className="rounded-lg border border-[#E2B85A]/60 bg-white/10 hover:bg-[#E2B85A] text-[#F3F0E7] hover:text-[#10201F] py-1.5 font-mono-label text-[9px] font-semibold cursor-pointer transition-colors"
                   >
                     {sz}
                   </button>
@@ -195,10 +195,10 @@ export const SareeCard: React.FC<SareeCardProps> = ({
               <button
                 type="button"
                 onClick={handlePrimaryAction}
-                className={`pointer-events-auto flex-1 inline-flex items-center justify-center gap-1.5 rounded-full py-2.5 px-3 font-mono-label text-[9.5px] cursor-pointer shadow-md transition-all duration-200 active:scale-95 ${
+                className={`pointer-events-auto flex-1 inline-flex items-center justify-center gap-1.5 rounded-full border py-2.5 px-3 font-mono-label text-[9.5px] cursor-pointer shadow-md transition-all duration-200 active:scale-95 ${
                   justAddedLabel
-                    ? 'bg-[#0E7A5F] text-[#F3F0E7]'
-                    : 'bg-[var(--panel)]/95 hover:bg-[var(--panel-2)] text-[#F3F0E7]'
+                    ? 'bg-[#0E7A5F] border-[#F0CF7A] text-[#F3F0E7]'
+                    : 'bg-[var(--panel)]/95 border-[#E2B85A]/80 hover:border-[#F0CF7A] hover:bg-[var(--panel-2)] text-[#F3F0E7]'
                 }`}
               >
                 {justAddedLabel ? (
@@ -217,7 +217,7 @@ export const SareeCard: React.FC<SareeCardProps> = ({
                 <button
                   type="button"
                   onClick={() => onQuickView(product)}
-                  className="pointer-events-auto flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full bg-[#F3F0E7]/95 text-[var(--ink)] border border-[var(--line)] hover:bg-white hover:scale-105 active:scale-95 transition-all cursor-pointer shadow-md"
+                  className="pointer-events-auto flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full bg-[#F3F0E7]/95 text-[var(--ink)] border border-[#C9A043]/85 hover:border-[#E2B85A] hover:bg-white hover:scale-105 active:scale-95 transition-all cursor-pointer shadow-md"
                   aria-label={`Quick view ${product.name}`}
                 >
                   <Eye className="w-3.5 h-3.5" />

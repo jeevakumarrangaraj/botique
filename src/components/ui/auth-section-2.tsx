@@ -155,7 +155,7 @@ export default function AuthSectionTwo({
                     setActiveIndex((c) => (c + 1) % ATELIER_IMAGES.length)
                   }
                   aria-label="Next atelier highlight"
-                  className="grid size-8 shrink-0 place-items-center rounded-full bg-[#E2B85A]/20 text-[#E2B85A] transition-colors hover:bg-[#E2B85A] hover:text-[#10201F] cursor-pointer"
+                  className="grid size-8 shrink-0 place-items-center rounded-full border border-[#E2B85A]/75 hover:border-[#F0CF7A] bg-[#E2B85A]/20 text-[#E2B85A] transition-colors hover:bg-[#E2B85A] hover:text-[#10201F] cursor-pointer"
                 >
                   <ArrowRight className="size-4" />
                 </button>
@@ -231,7 +231,7 @@ export default function AuthSectionTwo({
                 <button
                   type="button"
                   onClick={onSignOut}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--line)] bg-white px-5 py-3 font-mono-label text-[10px] text-[var(--ink)] hover:border-[var(--ink)] cursor-pointer transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#C9A043]/85 bg-white px-5 py-3 font-mono-label text-[10px] text-[var(--ink)] hover:border-[#E2B85A] cursor-pointer transition-colors"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Sign out</span>
@@ -240,7 +240,7 @@ export default function AuthSectionTwo({
             </div>
           ) : (
             <div className="mx-auto w-full max-w-[490px] text-center">
-              <div className="inline-flex rounded-full border border-[var(--line)] bg-white/80 p-1 mb-6">
+              <div className="inline-flex rounded-full border border-[#C9A043]/80 bg-white/80 p-1 mb-6">
                 <button
                   type="button"
                   onClick={() => {
@@ -360,7 +360,7 @@ export default function AuthSectionTwo({
 
                 <button
                   type="submit"
-                  className="mt-5 flex h-12 w-full items-center justify-center rounded-full bg-[#0F1D1C] text-[13.5px] font-semibold text-[#F3F0E7] transition-colors hover:bg-[#172A28] cursor-pointer shadow-md"
+                  className="mt-5 flex h-12 w-full items-center justify-center rounded-full border border-[#E2B85A]/80 hover:border-[#F0CF7A] bg-[#0F1D1C] text-[13.5px] font-semibold text-[#F3F0E7] transition-colors hover:bg-[#172A28] cursor-pointer shadow-md"
                 >
                   {mode === "signup" ? "Create atelier account" : "Sign in to atelier"}
                 </button>
@@ -448,7 +448,7 @@ function SocialButton({
     <button
       type="button"
       onClick={onClick}
-      className="flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--line)] bg-white px-4 text-[12.5px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)] cursor-pointer"
+      className="flex h-10 items-center justify-center gap-2 rounded-full border border-[#C9A043]/85 bg-white px-4 text-[12.5px] font-medium text-[var(--ink)] transition-colors hover:border-[#E2B85A] cursor-pointer"
     >
       <span className="shrink-0">{icon}</span>
       <span className="whitespace-nowrap">{label}</span>
