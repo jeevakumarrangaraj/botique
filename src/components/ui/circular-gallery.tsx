@@ -49,23 +49,31 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
   ) => {
     const [isPaused, setIsPaused] = useState(false);
     const [isDragging, setIsDragging] = useState(false);
-    const [effectiveRadius, setEffectiveRadius] = useState(radius);
+    const [layout, setLayout] = useState({
+      radius: Math.max(radius, 640),
+      cardW: 260,
+      cardH: 356,
+    });
     const [inView, setInView] = useState(true);
 
     const rootRef = useRef<HTMLDivElement | null>(null);
     const ringRef = useRef<HTMLDivElement | null>(null);
     const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
     const rotRef = useRef(0);
+    const radiusRef = useRef(layout.radius);
     const dragStartXRef = useRef(0);
     const dragStartRotRef = useRef(0);
     const movedDistanceRef = useRef(0);
+
+    radiusRef.current = layout.radius;
 
     const anglePerItem = 360 / Math.max(1, items.length);
 
     // Sync card transforms & opacities directly on DOM (zero React overhead)
     const applyTransforms = (deg: number) => {
       if (ringRef.current) {
-        ringRef.current.style.transform = `rotateY(${deg}deg)`;
+        // Pull the cylinder center back by -radius so the front card sits at z=0 (crisp 1:1 scale)
+        ringRef.current.style.transform = `translateZ(-${radiusRef.current}px) rotateY(${deg}deg)`;
       }
       const totalRot = ((deg % 360) + 360) % 360;
       for (let i = 0; i < items.length; i++) {
@@ -75,9 +83,9 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
         const relative = (itemAngle + totalRot + 360) % 360;
         const normalized = Math.abs(relative > 180 ? 360 - relative : relative);
         const opacity =
-          normalized > 92 ? 0 : Math.max(0.42, 1 - normalized / 128);
+          normalized > 88 ? 0 : Math.max(0.32, 1 - normalized / 118);
         el.style.opacity = opacity.toFixed(3);
-        el.style.pointerEvents = normalized <= 82 ? 'auto' : 'none';
+        el.style.pointerEvents = normalized <= 76 ? 'auto' : 'none';
         el.style.visibility = opacity === 0 ? 'hidden' : 'visible';
       }
     };
@@ -97,21 +105,40 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
     }, []);
 
     useEffect(() => {
-      const updateRadius = () => {
+      const updateLayout = () => {
         const w = window.innerWidth;
-        if (w < 640) setEffectiveRadius(Math.min(radius, 250));
-        else if (w < 1024) setEffectiveRadius(Math.min(radius, 390));
-        else setEffectiveRadius(radius);
+        const count = Math.max(3, items.length);
+        const sinStep = 2 * Math.sin(Math.PI / count);
+
+        let cardW = 260;
+        let cardH = 356;
+        let desiredGap = 36;
+        if (w < 640) {
+          cardW = 208;
+          cardH = 290;
+          desiredGap = 28;
+        } else if (w < 1024) {
+          cardW = 236;
+          cardH = 326;
+          desiredGap = 32;
+        }
+
+        const minRadiusForGap = Math.ceil((cardW + desiredGap) / sinStep);
+        setLayout({
+          radius: Math.max(radius, minRadiusForGap),
+          cardW,
+          cardH,
+        });
       };
-      updateRadius();
-      window.addEventListener('resize', updateRadius);
-      return () => window.removeEventListener('resize', updateRadius);
-    }, [radius]);
+      updateLayout();
+      window.addEventListener('resize', updateLayout);
+      return () => window.removeEventListener('resize', updateLayout);
+    }, [radius, items.length]);
 
     useEffect(() => {
       applyTransforms(rotRef.current);
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [effectiveRadius, items.length]);
+    }, [layout.radius, items.length]);
 
     // Lightweight GPU-only auto-rotation loop when visible
     useEffect(() => {
@@ -129,7 +156,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
       rafId = requestAnimationFrame(tick);
       return () => cancelAnimationFrame(rafId);
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [inView, isPaused, isDragging, autoRotateSpeed, effectiveRadius]);
+    }, [inView, isPaused, isDragging, autoRotateSpeed, layout.radius]);
 
     const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
       setIsDragging(true);
@@ -178,7 +205,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
           'relative w-full h-full flex flex-col items-center justify-center select-none',
           className
         )}
-        style={{ perspective: '1900px' }}
+        style={{ perspective: '2200px' }}
         {...props}
       >
         <div
@@ -194,9 +221,9 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
         >
           <div
             ref={ringRef}
-            className="relative w-full h-[380px] sm:h-[440px]"
+            className="relative w-full h-[320px] sm:h-[385px]"
             style={{
-              transform: `rotateY(0deg)`,
+              transform: `translateZ(-${layout.radius}px) rotateY(0deg)`,
               transformStyle: 'preserve-3d',
               willChange: 'transform',
             }}
@@ -211,13 +238,15 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
                   }}
                   role="group"
                   aria-label={item.common}
-                  className="absolute w-[220px] h-[300px] sm:w-[270px] sm:h-[365px]"
+                  className="absolute"
                   style={{
-                    transform: `rotateY(${itemAngle}deg) translateZ(${effectiveRadius}px)`,
+                    width: `${layout.cardW}px`,
+                    height: `${layout.cardH}px`,
+                    transform: `rotateY(${itemAngle}deg) translateZ(${layout.radius}px)`,
                     left: '50%',
                     top: '50%',
-                    marginLeft: effectiveRadius <= 250 ? '-110px' : '-135px',
-                    marginTop: effectiveRadius <= 250 ? '-150px' : '-182px',
+                    marginLeft: `${-layout.cardW / 2}px`,
+                    marginTop: `${-layout.cardH / 2}px`,
                     backfaceVisibility: 'hidden',
                     WebkitBackfaceVisibility: 'hidden',
                     willChange: 'transform, opacity',
@@ -244,25 +273,25 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
                       loading="lazy"
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       style={{
-                        objectPosition: item.photo.pos || 'center',
+                        objectPosition: item.photo.pos || 'center 18%',
                         filter: item.photo.filter || undefined,
                       }}
                     />
-                    <div className="absolute bottom-0 left-0 w-full p-4 sm:p-5 bg-gradient-to-t from-[#0B1615]/95 via-[#0B1615]/55 to-transparent text-[#F3F0E7]">
+                    <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-[#0B1615]/95 via-[#0B1615]/58 to-transparent text-[#F3F0E7]">
                       <div className="flex items-baseline justify-between gap-2">
-                        <h3 className="font-serif-display text-[21px] sm:text-[24px] leading-tight">
+                        <h3 className="font-serif-display text-[19px] sm:text-[21px] leading-tight line-clamp-2">
                           {item.common}
                         </h3>
                         {item.priceLabel && (
-                          <span className="text-[12px] font-semibold text-[#E2B85A] tabular-nums shrink-0">
+                          <span className="text-[11.5px] font-semibold text-[#E2B85A] tabular-nums shrink-0">
                             {item.priceLabel}
                           </span>
                         )}
                       </div>
-                      <em className="block text-[12px] italic text-[#F3F0E7]/80 mt-0.5">
+                      <em className="block text-[11.5px] italic text-[#F3F0E7]/80 mt-0.5 truncate">
                         {item.binomial}
                       </em>
-                      <p className="font-mono-label text-[8.5px] mt-2 text-[#F3F0E7]/65">
+                      <p className="font-mono-label text-[8px] mt-1.5 text-[#F3F0E7]/65 truncate">
                         {item.photo.by}
                       </p>
                     </div>
